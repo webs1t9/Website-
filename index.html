@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8EEDD">
+<title>مصطلحات المحاسب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}</style>
+<style>
+/* التصميم: ورق دفتر أستاذ أخضر، أحبار حمراء وزرقاء، وبطاقة المصطلح على شكل حساب T (الإنجليزي على جانب والعربي على الجانب الآخر) */
+:root {
+  --bg:#E8EEDD; --line:#D3DFCA; --card:#F6F9F0; --ink:#14302A; --muted:#4C6258; --rule:#B3C5AE;
+  --accent:#1D6B4D; --on-accent:#FFFFFF; --hot:#B8321A; --good:#1A7440; --good-bg:#DAEED6; --bad-bg:#F6DCD5;
+  --warn-bg:#F6E8C2; --gold:#8A5600; --blue:#2A4F9E;
+  --glass:rgba(255,255,255,.8); --glass-line:rgba(0,0,0,.09); --glass-shadow:0 4px 22px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.9);
+  --lens:rgba(255,255,255,.08); --lens-line:rgba(0,0,0,.42);
+  --lens-shadow:inset 0 0 0 1px rgba(255,255,255,.55), inset 8px 0 10px -6px rgba(110,190,255,.38), inset -8px 0 10px -6px rgba(255,140,190,.38), inset 0 8px 9px -6px rgba(255,230,140,.32), 0 4px 14px rgba(0,0,0,.2);
+  --cut:#FFFFFF; --lens-rest:rgba(0,0,0,.13); --nav-ink:#0A0A0A; --badge:#D9531E;
+  --f-ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif; --f-disp:'Reem Kufi','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0D1914; --line:#15281F; --card:#14251E; --ink:#E2EEDF; --muted:#9DB3A5; --rule:#2B4439;
+  --accent:#58C896; --on-accent:#08241A; --hot:#FF8D70; --good:#6FD39A; --good-bg:#17382A; --bad-bg:#3E2019;
+  --warn-bg:#3A3217; --gold:#E7B84C; --blue:#8FB2FF;
+  --glass:rgba(36,42,39,.62); --glass-line:rgba(255,255,255,.17); --glass-shadow:0 4px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  --lens:rgba(255,255,255,.07); --lens-line:rgba(255,255,255,.5);
+  --lens-shadow:inset 0 0 0 1px rgba(255,255,255,.18), inset 8px 0 10px -6px rgba(110,190,255,.3), inset -8px 0 10px -6px rgba(255,140,190,.3), inset 0 8px 9px -6px rgba(255,230,140,.25), 0 4px 14px rgba(0,0,0,.5);
+  --cut:#1B2D25; --lens-rest:rgba(255,255,255,.16); --nav-ink:#F5F5F5; --badge:#F0652F;
+  color-scheme:dark; } }
+:root[data-theme="dark"] {
+  --bg:#0D1914; --line:#15281F; --card:#14251E; --ink:#E2EEDF; --muted:#9DB3A5; --rule:#2B4439;
+  --accent:#58C896; --on-accent:#08241A; --hot:#FF8D70; --good:#6FD39A; --good-bg:#17382A; --bad-bg:#3E2019;
+  --warn-bg:#3A3217; --gold:#E7B84C; --blue:#8FB2FF;
+  --glass:rgba(36,42,39,.62); --glass-line:rgba(255,255,255,.17); --glass-shadow:0 4px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+  --lens:rgba(255,255,255,.07); --lens-line:rgba(255,255,255,.5);
+  --lens-shadow:inset 0 0 0 1px rgba(255,255,255,.18), inset 8px 0 10px -6px rgba(110,190,255,.3), inset -8px 0 10px -6px rgba(255,140,190,.3), inset 0 8px 9px -6px rgba(255,230,140,.25), 0 4px 14px rgba(0,0,0,.5);
+  --cut:#1B2D25; --lens-rest:rgba(255,255,255,.16); --nav-ink:#F5F5F5; --badge:#F0652F;
+  color-scheme:dark; }
+
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background-color:var(--bg); color:var(--ink); direction:rtl;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px);
+  font:16px/1.7 var(--f-ar); }
+.wrap { max-width:900px; margin:0 auto; padding-block:12px calc(112px + env(safe-area-inset-bottom, 0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+h1,h2,h3,p { margin:0; } h2 { text-wrap:balance; }
+a { color:var(--accent); }
+:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* الرأس والتبويبات */
+.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; padding-block:6px 10px; }
+.brand { font-family:var(--f-disp); font-size:1.7rem; font-weight:700; line-height:1.2; display:flex; align-items:center; gap:10px; }
+.brand .mk { font-size:1rem; border:2px solid var(--accent); color:var(--accent); border-radius:6px; padding:0 8px; transform:rotate(-4deg); }
+#topstats { display:flex; align-items:center; gap:14px; }
+.stat { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
+.flame { color:var(--hot); } .flame b { color:var(--ink); }
+.lvl { display:grid; gap:2px; min-width:130px; font-size:.82rem; }
+.lvl .lvn { font-weight:700; } .lvl .xp { color:var(--muted); font-family:var(--f-mono); font-size:.75rem; }
+.lvl .bar { height:6px; }
+.icon { width:40px; height:40px; display:grid; place-items:center; border:1.5px solid var(--ink); background:transparent; color:var(--muted); border-radius:50%; cursor:pointer; }
+.icon.on { color:var(--accent); border-color:var(--accent); }
+
+/* شريط التنقل السفلي: كبسولة زجاجية بأسلوب iOS 26 */
+[hidden] { display:none !important; }
+#tabs { position:fixed; z-index:15; left:max(8px, env(safe-area-inset-left, 0px)); right:max(8px, env(safe-area-inset-right, 0px));
+  bottom:calc(10px + env(safe-area-inset-bottom, 0px)); max-width:560px; margin:0 auto; height:62px; padding:0 4px; display:flex; align-items:stretch; direction:rtl;
+  touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#tabs .glass { position:absolute; inset:0; z-index:0; border-radius:999px; pointer-events:none;
+  background:var(--glass); border:1px solid var(--glass-line); box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8); backdrop-filter:blur(20px) saturate(1.8); }
+#tabs a { position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  color:var(--nav-ink); text-decoration:none; font-size:.72rem; font-weight:500; line-height:1.1; -webkit-tap-highlight-color:transparent; border-radius:999px; -webkit-user-drag:none; }
+#tabs a:focus-visible { outline:3px solid var(--blue); outline-offset:-4px; }
+/* العدسة: كبسولة رمادية وقت السكون، وزجاج مكبّر وقت اللمس والسحب */
+#tabs .lens { position:absolute; z-index:2; top:-5px; bottom:-5px; left:0; width:90px; border-radius:999px; pointer-events:none;
+  background:var(--lens-rest); border:1px solid transparent; box-shadow:none;
+  translate:var(--lx, 0px) 0; scale:var(--lsx, .8) var(--lsy, .8);
+  transition:translate .5s cubic-bezier(.3,1.35,.5,1), scale .45s cubic-bezier(.3,1.5,.5,1), width .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease; will-change:translate, scale; }
+#tabs .lens::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; opacity:0; transition:opacity .25s ease;
+  background:conic-gradient(from 210deg, rgba(255,90,130,.8), rgba(90,160,255,.8), rgba(255,205,90,.7), rgba(110,235,180,.65), rgba(255,90,130,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite:exclude; }
+#tabs.pressed .lens, #tabs.moving .lens { background:var(--lens); border-color:var(--lens-line); box-shadow:var(--lens-shadow);
+  -webkit-backdrop-filter:saturate(1.5) brightness(1.04); backdrop-filter:saturate(1.5) brightness(1.04); }
+#tabs.lg-on.pressed .lens, #tabs.lg-on.moving .lens { -webkit-backdrop-filter:none; backdrop-filter:url(#lglass) blur(.45px) saturate(1.5) brightness(1.04); }
+#tabs.pressed .lens::before, #tabs.moving .lens::before { opacity:.35; }
+#tabs.pressed .lens { transition:translate .11s ease-out, scale .22s cubic-bezier(.3,1.4,.5,1), width .25s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+#tabs.still .lens { transition:none; }
+#tabs .ico { position:relative; display:block; width:26px; height:26px; transition:transform .3s cubic-bezier(.3,1.5,.5,1); }
+#tabs .ico svg { width:26px; height:26px; display:block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+#tabs .f { fill:none; transition:fill .2s; }
+#tabs a[aria-current="page"] .f, #tabs a.hot .f { fill:currentColor; }
+#tabs a[aria-current="page"] .ico { transform:scale(1.1); }
+#tabs:not(.lg-on).pressed a.hot .ico { transform:scale(1.3); }
+#tabs .cut { stroke:currentColor; }
+#tabs a[aria-current="page"] .cut, #tabs a.hot .cut { stroke:var(--cut); }
+#tabs .bdg { position:absolute; top:-7px; right:-13px; min-width:20px; height:20px; padding:0 5px; border-radius:99px; background:var(--badge); color:#fff;
+  font:700 .7rem/20px var(--f-ar); text-align:center; }
+
+/* عام */
+.card { background:var(--card); border:1.5px solid var(--rule); border-radius:6px; padding:18px; margin-block:14px; }
+.card.center, .center { text-align:center; }
+.card h2 { font-family:var(--f-disp); font-size:1.4rem; margin-bottom:6px; }
+h2.sec { font-family:var(--f-disp); font-size:1.15rem; margin:26px 0 6px; }
+.btn { font:inherit; font-weight:600; min-height:44px; padding:.55rem 1.1rem; border:2px solid var(--ink); background:var(--card); color:var(--ink);
+  border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; text-decoration:none; transition:transform .1s; }
+.btn:hover { transform:translateY(-1px); } .btn:active { transform:translateY(1px); }
+.btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+.btn.hot { background:var(--hot); border-color:var(--hot); color:var(--bg); }
+.btn.big { font-size:1.2rem; padding:.7rem 1.6rem; }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; justify-content:center; }
+.row.three { display:grid; grid-template-columns:repeat(3,1fr); }
+.row.three .btn { padding-inline:.4rem; }
+.btn small { display:block; font-weight:400; font-size:.72rem; opacity:.85; }
+.btn.grade { flex-direction:column; gap:0; }
+.btn.grade.bad { border-color:var(--hot); color:var(--hot); } .btn.grade.mid { border-color:var(--gold); color:var(--gold); } .btn.grade.good { border-color:var(--good); color:var(--good); }
+kbd { font:600 .72rem var(--f-mono); color:var(--muted); background:var(--bg); border:1px solid var(--rule); border-radius:4px; padding:0 5px; }
+@media (hover:none) { kbd { display:none; } }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-block:12px; }
+.center .chips { justify-content:center; }
+.chip { font:inherit; font-size:.9rem; min-height:38px; padding:.3rem .85rem; border:1.5px solid var(--ink); background:transparent; color:var(--ink); border-radius:999px; cursor:pointer; }
+.chip.on { background:var(--ink); color:var(--bg); }
+.bar { height:8px; background:var(--line); border:1px solid var(--rule); border-radius:99px; overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--accent); transition:width .3s; }
+.hint { color:var(--muted); text-align:center; font-size:.92rem; margin:10px 0; }
+.note { background:var(--warn-bg); padding:10px 12px; border-radius:6px; margin-top:12px; font-size:.92rem; }
+.gain { color:var(--gold); font-weight:700; }
+.link { background:none; border:0; color:var(--muted); text-decoration:underline; font:inherit; cursor:pointer; padding:8px; }
+.link.warn { color:var(--hot); font-weight:600; }
+.reset { text-align:center; margin-top:28px; }
+input[type=text], input[type=search] { width:100%; font:inherit; font-size:1.1rem; padding:.65rem .9rem; border:2px solid var(--ink); border-radius:6px; background:var(--bg); color:var(--ink); }
+input[dir=ltr] { font-family:var(--f-mono); text-align:left; }
+select { font:inherit; padding:.4rem .6rem; border:1.5px solid var(--ink); border-radius:6px; background:var(--bg); color:var(--ink); }
+
+/* الرئيسية */
+.hero { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.ring { position:relative; width:92px; height:92px; flex:none; }
+.ring-bg { fill:none; stroke:var(--line); stroke-width:8; } .ring-fg { fill:none; stroke:var(--accent); stroke-width:8; stroke-linecap:round; }
+.ring-t { position:absolute; inset:0; display:grid; place-content:center; text-align:center; line-height:1.1; }
+.ring-t b { font-family:var(--f-disp); font-size:1.5rem; } .ring-t span { font-size:.7rem; color:var(--muted); }
+.hero-t { flex:1 1 160px; display:grid; gap:10px; justify-items:start; }
+.stats { list-style:none; padding:0; margin:14px 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+.stats li { background:var(--card); border:1.5px solid var(--rule); border-radius:6px; padding:10px 12px; text-align:center; }
+.stats b { display:block; font-family:var(--f-disp); font-size:1.5rem; line-height:1.3; }
+.stats span { color:var(--muted); font-size:.82rem; }
+.modes { list-style:none; padding:0; margin:8px 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px; }
+.mode { display:flex; align-items:center; gap:14px; padding:14px; background:var(--card); border:1.5px solid var(--rule); border-radius:6px; color:var(--ink); text-decoration:none; height:100%; }
+.mode:hover { border-color:var(--ink); }
+.stamp { flex:none; min-width:68px; height:56px; display:grid; place-items:center; border:2px solid var(--accent); color:var(--accent); border-radius:6px; font:600 .9rem var(--f-mono); transform:rotate(-4deg); direction:ltr; }
+.mt { display:grid; gap:2px; min-width:0; } .mt b { font-family:var(--f-disp); font-size:1.2rem; } .mt span { color:var(--muted); font-size:.9rem; line-height:1.5; }
+.catlist { list-style:none; padding:0; margin:8px 0; display:grid; gap:8px; }
+.catrow { width:100%; display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:12px 14px; font:inherit; text-align:right; background:var(--card); color:var(--ink); border:1.5px solid var(--rule); border-radius:6px; cursor:pointer; }
+.catrow:hover { border-color:var(--ink); } .catrow .bar { grid-column:1 / -1; } .cn { font-weight:600; } .cm { color:var(--muted); font-size:.85rem; font-family:var(--f-mono); }
+
+/* رأس الأوضاع */
+.mhead { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0; }
+.back { text-decoration:none; font-weight:600; padding:6px 0; }
+.count { font-family:var(--f-mono); color:var(--muted); font-size:.9rem; }
+.timer { font-family:var(--f-mono); font-weight:700; font-size:1.4rem; color:var(--hot); }
+.combo { min-height:1.6em; font-weight:700; color:var(--gold); text-align:center; margin-block:6px; }
+
+/* بطاقة T */
+.stage { padding-block:6px; }
+.tcard { background:var(--card); border:2px solid var(--ink); border-radius:6px; box-shadow:5px 5px 0 var(--ink); overflow:hidden; margin:14px 5px 22px; animation:pop .15s ease-out; }
+@keyframes pop { from { opacity:.75; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.thead { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 14px; border-bottom:2px solid var(--ink); }
+.acct { font-family:var(--f-disp); font-weight:700; font-size:1.15rem; } .cat { font-size:.8rem; color:var(--muted); }
+.tbody { display:grid; grid-template-columns:1fr 1fr; direction:ltr; min-height:156px; }
+.tside { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px 10px; text-align:center; min-width:0; }
+.tside + .tside { border-left:2px solid var(--ink); }
+.tside .tt { overflow-wrap:anywhere; }
+.tside.en .tt { font-family:var(--f-mono); font-weight:600; font-size:clamp(1.02rem, 4.4vw, 1.45rem); line-height:1.35; }
+.tside.ar .tt { font-family:var(--f-disp); font-weight:600; font-size:clamp(1.2rem, 5vw, 1.75rem); line-height:1.5; direction:rtl; }
+.tside.blank span { font-family:var(--f-disp); font-size:2.2rem; color:var(--muted); border:2px dashed var(--rule); border-radius:6px; padding:0 22px; }
+.tfoot { border-top:2px dashed var(--rule); padding:14px 16px; direction:rtl; display:grid; gap:8px; }
+.def { line-height:1.8; } .ex { color:var(--muted); font-size:.95rem; line-height:1.8; }
+.spk { flex:none; width:36px; height:36px; display:inline-grid; place-items:center; border:1.5px solid var(--ink); background:transparent; color:var(--ink); border-radius:50%; cursor:pointer; vertical-align:middle; }
+.spk.on, .spk:hover { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+
+/* الأسئلة */
+.ask { display:grid; gap:6px; }
+.plabel { color:var(--muted); text-align:center; font-size:.95rem; }
+.pbig { font-family:var(--f-disp); font-size:clamp(1.4rem, 6vw, 2.1rem); font-weight:600; text-align:center; margin:8px 0; line-height:1.5; overflow-wrap:anywhere; }
+.pbig[lang=en] { font-family:var(--f-mono); }
+.pdef { font-size:1.15rem; line-height:1.9; text-align:center; }
+.hintline { font-family:var(--f-mono); letter-spacing:.12em; min-height:1.7em; color:var(--muted); white-space:pre; text-align:left; direction:ltr; }
+.ask form { display:grid; gap:10px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.opts.five { grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+@media (max-width:560px) { .opts:not(.two):not(.five) { grid-template-columns:1fr; } }
+.opt { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:58px; padding:10px 16px; font:inherit; text-align:center;
+  background:var(--card); color:var(--ink); border:2px solid var(--ink); border-radius:6px; cursor:pointer; }
+.opt kbd { position:absolute; top:6px; left:8px; }
+.opt:hover:not(:disabled) { background:var(--bg); }
+.opt:disabled { color:var(--ink); cursor:default; }
+.opt.right { background:var(--good-bg); border-color:var(--good); } .opt.wrong { background:var(--bad-bg); border-color:var(--hot); }
+.opt .oa { font-weight:600; } .opt .oe { font-family:var(--f-mono); font-size:.85rem; color:var(--muted); }
+.opt.radio { flex-direction:row; justify-content:flex-start; gap:10px; text-align:right; }
+.opt.radio:has(input:checked) { background:var(--good-bg); border-color:var(--accent); }
+.grp { border:0; padding:0; margin:10px 0 0; display:grid; gap:8px; min-width:0; }
+.grp legend { font-weight:700; margin-bottom:6px; padding:0; }
+.fb { margin-top:14px; }
+.fb.ok { background:var(--good-bg); border-color:var(--good); } .fb.near { background:var(--warn-bg); border-color:var(--gold); } .fb.bad { background:var(--bad-bg); border-color:var(--hot); }
+.verdict { font-family:var(--f-disp); font-weight:700; font-size:1.2rem; margin-bottom:4px; }
+.correct { font-weight:600; font-size:1.2rem; margin-bottom:6px; } .correct[lang=en] { font-family:var(--f-mono); direction:ltr; text-align:left; }
+.yours { color:var(--muted); font-size:.92rem; }
+.okline { color:var(--good); font-weight:700; text-align:center; margin-top:10px; }
+.entry { display:grid; gap:2px; font-weight:600; margin:6px 0 8px; } .entry span:last-child { padding-right:2.2rem; }
+.forgot { list-style:none; padding:0; margin:6px 0; display:grid; gap:4px; }
+.forgot span[lang=en] { font-family:var(--f-mono); }
+
+/* النطق والقاموس */
+.player { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:10px; }
+.dict { list-style:none; padding:0; margin:14px 0; display:grid; gap:8px; }
+.drow { background:var(--card); border:1.5px solid var(--rule); border-radius:6px; }
+.drow.now { border-color:var(--accent); background:var(--good-bg); }
+.drow summary { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 12px; cursor:pointer; list-style:none; }
+.drow summary::-webkit-details-marker { display:none; }
+.drow .en { font-family:var(--f-mono); font-weight:600; direction:ltr; flex:1 1 180px; overflow-wrap:anywhere; }
+.drow .ar { font-family:var(--f-disp); font-weight:600; flex:1 1 140px; }
+.dd { padding:2px 14px 14px; display:grid; gap:6px; }
+.dot { width:11px; height:11px; border-radius:50%; border:2px solid var(--muted); flex:none; }
+.dot.learning { background:var(--gold); border-color:var(--gold); } .dot.mastered { background:var(--good); border-color:var(--good); }
+.empty { text-align:center; color:var(--muted); padding:20px; }
+
+/* الفهم */
+.ref { margin-block:12px; border:1.5px dashed var(--rule); border-radius:6px; padding:6px 12px; }
+.ref summary { cursor:pointer; font-weight:600; padding:6px 0; }
+.tscroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; min-width:300px; }
+th, td { padding:6px 8px; border-bottom:1px solid var(--rule); text-align:right; }
+.eqn { font-family:var(--f-mono); font-weight:600; text-align:center; padding:10px 0 6px; }
+
+.voices { margin-top:12px; border:1.5px dashed var(--rule); border-radius:6px; padding:6px 12px; }
+.voices summary { cursor:pointer; font-weight:600; padding:6px 0; }
+.vrow { display:flex; align-items:center; gap:10px; margin-block:8px; }
+.vrow label { flex:none; width:64px; font-weight:600; } .vrow select { flex:1; min-width:0; }
+.tip { color:var(--muted); font-size:.88rem; line-height:1.7; margin-top:6px; }
+/* تبسيط */
+.scope { display:inline-flex; align-items:center; gap:8px; font-weight:600; }
+.homebar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-block:10px; }
+.hero { display:block; padding:22px 18px; }
+.hero-t { display:grid; gap:12px; justify-items:start; }
+.hero h2 { margin:0; }
+.goal { width:100%; display:grid; gap:6px; color:var(--muted); font-size:.9rem; }
+.dirline { text-align:center; }
+.dirline .link { text-decoration:none; border-bottom:1.5px dashed var(--muted); padding:4px 2px; }
+.row.two { display:grid; grid-template-columns:1fr 1fr; }
+.stat.pts { font-family:var(--f-mono); font-size:.85rem; color:var(--muted); font-weight:600; }
+#toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom, 0px)); transform:translate(-50%, 20px); background:var(--ink); color:var(--bg);
+  padding:.6rem 1.1rem; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20; max-width:90vw; text-align:center; }
+#toast.show { opacity:1; transform:translate(-50%, 0); }
+#toast.big { background:var(--accent); color:var(--on-accent); font-weight:700; }
+.foot { margin-top:34px; padding-top:14px; border-top:1.5px solid var(--rule); color:var(--muted); font-size:.85rem; text-align:center; }
+@media (max-width:420px) { .brand { font-size:1.4rem; } .row.three .btn { font-size:.92rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="top">
+    <div class="brand"><span class="mk" aria-hidden="true">ح/</span><span>مصطلحات المحاسب</span></div>
+    <div id="topstats"></div>
+  </header>
+  <main id="view"><noscript>الموقع محتاج JavaScript عشان يشتغل.</noscript></main>
+  <p class="foot">المصطلحات مأخوذة من كتاب «مفكرة المحاسب» لمحمد جمال عيد (إصدار 2022). التعريفات والأمثلة مكتوبة للمذاكرة وتتحدّث بمصطلحات الكتاب.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <filter id="lglass" color-interpolation-filters="sRGB">
+      <feImage id="lgmap" x="0" y="0" width="100" height="72" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap id="lgr" in="SourceGraphic" in2="map" scale="80" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+      <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+      <feDisplacementMap id="lgg" in="SourceGraphic" in2="map" scale="74" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+      <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feDisplacementMap id="lgb" in="SourceGraphic" in2="map" scale="68" xChannelSelector="R" yChannelSelector="G" result="db"/>
+      <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+      <feBlend in="r" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b" mode="screen"/>
+    </filter>
+  </defs></svg>
+  <nav id="tabs" aria-label="التنقل">
+    <span class="glass" aria-hidden="true"></span>
+    <span class="lens" aria-hidden="true"></span>
+    <a href="#home" data-n="home"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.5 11 12 3.8 20.5 11v8.2a1.3 1.3 0 0 1-1.3 1.3H15v-5.6H9v5.6H4.8a1.3 1.3 0 0 1-1.3-1.3z"/></svg></span><span class="lbl">الرئيسية</span></a>
+    <a href="#cards" data-n="cards"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10"/><rect class="f" x="3.5" y="8" width="17" height="12" rx="2.6"/></svg><span class="bdg" hidden>0</span></span><span class="lbl">تسميع</span></a>
+    <a href="#write" data-n="write"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="m4 20 .9-4.2L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.2 19.1z"/><path d="m14.5 6.2 3.3 3.3"/></svg></span><span class="lbl">كتابة</span></a>
+    <a href="#quiz" data-n="quiz"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="8.6"/><path class="cut" d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></span><span class="lbl">اختبار</span></a>
+    <a href="#speak" data-n="speak"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.6v4.8h3.6l4.9 4V5.6l-4.9 4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="lbl">نطق</span></a>
+    <a href="#concepts" data-n="concepts"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3.2a6 6 0 0 0-3.5 10.9c.7.5 1.1 1.2 1.1 2V17h4.8v-.9c0-.8.4-1.5 1.1-2A6 6 0 0 0 12 3.2z"/><path d="M9.8 20.2h4.4"/></svg></span><span class="lbl">فهم</span></a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+// المصطلحات: أساسيات + الدفاتر والقيود + العمليات (مأخوذة من كتاب «مفكرة المحاسب»)
+(window.TERMS = window.TERMS || []).push(
+// ---------- أساسيات المحاسبة ----------
+{cat:'basics', en:'Accounting', ar:'المحاسبة',
+ def:'نظام معلومات مالي يحدد العمليات المالية ويسجلها ويوصلها لمتخذي القرارات.',
+ ex:'شركة تسجل كل بيع وشراء لتعرف في آخر الشهر هل ربحت أم خسرت.'},
+{cat:'basics', en:'Accountant', ar:'محاسب', alt:['المحاسب'],
+ def:'الشخص المسؤول عن تسجيل العمليات المالية وإعداد التقارير والقوائم المالية.',
+ ex:'المحاسب يسجل فاتورة الكهرباء ويجهز قائمة الدخل في آخر السنة.'},
+{cat:'basics', en:'Account', ar:'حساب', alt:['الحساب'],
+ def:'السجل (الوعاء) الذي يجمع كل الحركات المالية الخاصة ببند معين.',
+ ex:'حساب الصندوق يجمع كل ما دخل وخرج من النقدية.'},
+{cat:'basics', en:'Accounting Cycle', ar:'الدورة المحاسبية',
+ def:'المسار الذي تمر به العملية المالية: تحديدها، تسجيلها في اليومية، ترحيلها للأستاذ، ميزان المراجعة، التسويات، القوائم المالية، ثم الإقفال.',
+ ex:'بيع بضاعة ← قيد يومية ← ترحيل ← ميزان مراجعة ← قوائم مالية.'},
+{cat:'basics', en:'Debit', ar:'مدين', alt:['المدين'],
+ def:'الطرف الآخذ في القيد المزدوج. يزيد الأصول والمصروفات ويقلل الخصوم وحقوق الملكية والإيرادات.',
+ ex:'اشترينا بضاعة بـ 5000ج نقدًا: حساب المشتريات مدين لأنه أخذ البضاعة.'},
+{cat:'basics', en:'Credit', ar:'دائن', alt:['الدائن'],
+ def:'الطرف المعطي في القيد المزدوج. يزيد الخصوم وحقوق الملكية والإيرادات ويقلل الأصول والمصروفات.',
+ ex:'في نفس عملية الشراء النقدية دائنة لأنها أعطت المبلغ للمورد.'},
+{cat:'basics', en:'Transaction', ar:'عملية مالية', alt:['العملية المالية'],
+ def:'حدث مالي يؤثر على حسابات المنشأة ويجب تسجيله في الدفاتر.',
+ ex:'بيع بضاعة، دفع إيجار، اقتراض من البنك.'},
+{cat:'basics', en:'Accounting Equation', ar:'المعادلة المحاسبية',
+ def:'الأصول = الخصوم + حقوق الملكية. تبقى متوازنة دائمًا مهما كانت العمليات.',
+ ex:'تملك 1,600,000ج منها 400,000ج ديون، إذن حقوق الملكية = 1,200,000ج.'},
+{cat:'basics', en:'Accounting Policies', ar:'السياسات المحاسبية',
+ def:'الأسس والقواعد التي تختارها المنشأة وتلتزم بها عند إعداد وعرض قوائمها المالية.',
+ ex:'اختيار طريقة حساب الإهلاك: القسط الثابت أو القسط المتناقص.'},
+{cat:'basics', en:'Accounting Principles', ar:'المبادئ المحاسبية',
+ def:'قواعد عامة متعارف عليها تحكم تسجيل العمليات وإعداد القوائم المالية.',
+ ex:'مبدأ التكلفة التاريخية: يسجل الأصل بسعر شرائه.'},
+{cat:'basics', en:'Fiscal Year', ar:'السنة المالية',
+ def:'فترة مدتها 12 شهرًا تقيس فيها المنشأة نتائجها وتعد قوائمها المالية، ويمكن أن تبدأ في أي شهر.',
+ ex:'سنة مالية من 1 يوليو إلى 30 يونيو.'},
+{cat:'basics', en:'Auditing', ar:'المراجعة', alt:['التدقيق'],
+ def:'فحص الحسابات والسجلات والتحقق من استخدام المبادئ والفروض المحاسبية عند إعداد القوائم المالية.',
+ ex:'مراجعة خارجية في آخر السنة للتأكد من سلامة القوائم.'},
+{cat:'basics', en:'Audit Report', ar:'تقرير المراجعة', eAlt:['Auditors Report'],
+ def:'تقرير يصدره المراجع يبدي فيه رأيه في عدالة القوائم المالية.',
+ ex:'تقرير المراجع يقول إن القوائم تعبر بصدق عن المركز المالي.'},
+{cat:'basics', en:'Auditor', ar:'مدقق الحسابات', alt:['المدقق','المراجع','مدقق الحسابات'],
+ def:'شخص مستقل يراجع الحسابات والقوائم المالية ويبدي رأيه فيها.',
+ ex:'المراجع الخارجي يفحص دفاتر الشركة ثم يكتب تقريره.'},
+{cat:'basics', en:'Branches', ar:'فروع', alt:['الفروع'],
+ def:'وحدات تابعة للمنشأة الرئيسية في أماكن مختلفة، ويمكن تحويل البضاعة بينها.',
+ ex:'تحويل بضاعة من فرع القاهرة إلى فرع الإسكندرية.'},
+{cat:'basics', en:'Real Accounts', ar:'حسابات حقيقية', alt:['الحسابات الحقيقية'],
+ def:'حسابات تمثل عناصر قائمة المركز المالي: الأصول والخصوم وحقوق الملكية.',
+ ex:'الصندوق، الموردون، رأس المال.'},
+{cat:'basics', en:'Nominal Accounts', ar:'حسابات اسمية', alt:['الحسابات الاسمية'],
+ def:'حسابات تمثل عناصر قائمة الدخل: المصروفات والإيرادات.',
+ ex:'الرواتب، المبيعات، إيراد الإيجار.'},
+
+// ---------- الدفاتر والقيود ----------
+{cat:'books', en:'General Journal', ar:'اليومية العامة', alt:['دفتر اليومية','اليومية'],
+ def:'الدفتر الذي تسجل فيه كل العمليات المالية بترتيبها الزمني وفق نظرية القيد المزدوج.',
+ ex:'كل بيع وشراء يدخل اليومية أولًا برقم وتاريخ وشرح.'},
+{cat:'books', en:'Journal Entry', ar:'قيد اليومية', alt:['القيد'],
+ def:'تسجيل عملية مالية في اليومية بطرف مدين وطرف دائن متساويين في القيمة.',
+ ex:'من ح/ المشتريات 1000 إلى ح/ الصندوق 1000 (شراء بضاعة نقدًا).'},
+{cat:'books', en:'Simple Entry', ar:'قيد بسيط',
+ def:'قيد فيه حسابان فقط: أحدهما مدين والآخر دائن.',
+ ex:'من ح/ الأثاث 5000 إلى ح/ الصندوق 5000.'},
+{cat:'books', en:'Compound Entry', ar:'قيد مركب',
+ def:'قيد فيه أكثر من حساب في الطرف المدين أو الدائن أو فيهما معًا، ويكتب «من مذكورين» أو «إلى مذكورين».',
+ ex:'من مذكورين: ح/ الصندوق 100 وح/ العملاء 200، إلى ح/ المبيعات 300.'},
+{cat:'books', en:'Adjusting Entry', ar:'قيد التسوية', alt:['قيد تسوية'],
+ def:'قيد في نهاية الفترة يعدل رصيد حساب ليظهر بقيمته الصحيحة.',
+ ex:'رواتب مستحقة لم تسجل بعد، 20,000ج: من ح/ الرواتب إلى ح/ رواتب مستحقة.'},
+{cat:'books', en:'Closing Entry', ar:'قيد الإقفال', alt:['قيد الاقفال'],
+ def:'قيد في نهاية السنة المالية يقفل حسابات الإيرادات والمصروفات في حساب الأرباح والخسائر.',
+ ex:'إقفال حساب المبيعات في ملخص الدخل ليبدأ العام الجديد من صفر.'},
+{cat:'books', en:'General Ledger', ar:'دفتر الأستاذ', alt:['دفتر الاستاذ','الأستاذ العام','الاستاذ'],
+ def:'الدفتر الذي يجمع كل حركات كل حساب في صفحة خاصة به بعد الترحيل من اليومية.',
+ ex:'صفحة حساب البنك تعرض كل الإيداعات والسحوبات.'},
+{cat:'books', en:'Post', ar:'ترحيل', alt:['الترحيل'],
+ def:'نقل القيد من دفتر اليومية إلى حساباته في دفتر الأستاذ.',
+ ex:'ترحيل 5000ج إلى الجانب المدين من حساب الأثاث.'},
+{cat:'books', en:'Balancing', ar:'الترصيد', alt:['ترصيد'],
+ def:'إيجاد الفرق بين الجانب المدين والدائن لحساب، والناتج هو رصيد الحساب.',
+ ex:'مدين 420,000 ودائن 219,000 فرصيد الحساب 201,000.'},
+{cat:'books', en:'T-Account', ar:'حساب حرف T', alt:['حساب على شكل حرف t','حساب T'],
+ def:'شكل مبسط للحساب على هيئة حرف T: جانب للمدين وجانب للدائن.',
+ ex:'ترسم T وتكتب اسم الحساب فوقه وتوزع الحركات على جانبيه.'},
+{cat:'books', en:'Trial Balance', ar:'ميزان المراجعة',
+ def:'كشف بأرصدة كل الحسابات للتأكد من تساوي مجموع المدين مع مجموع الدائن.',
+ ex:'لو لم يتساوى الجانبان فهناك خطأ في الترحيل أو الجمع.'},
+{cat:'books', en:'Income Summary', ar:'ملخص الدخل', eAlt:['Income Summery'], alt:['حساب الأرباح والخسائر'],
+ def:'حساب مؤقت تتجمع فيه الإيرادات والمصروفات وقت الإقفال لتحديد صافي الربح أو الخسارة.',
+ ex:'إيرادات 900 ومصروفات 700 فيظهر ربح 200.'},
+{cat:'books', en:'Chart of Accounts', ar:'دليل الحسابات',
+ def:'قائمة منظمة بأسماء وأرقام الحسابات المفتوحة في دفتر الأستاذ.',
+ ex:'1000 النقدية، 2000 الموردون، 3000 رأس المال.'},
+
+// ---------- العمليات والخصومات وأطراف التعامل ----------
+{cat:'ops', en:'In Cash', ar:'نقدًا', alt:['نقدا','نقداً','نقدي'],
+ def:'دفع أو قبض المبلغ فورًا.',
+ ex:'شراء مكتب نقدًا: تخرج الفلوس من الصندوق في نفس اللحظة.'},
+{cat:'ops', en:'On Credit', ar:'على الحساب', alt:['علي الحساب','بالأجل','آجل','اجل'], eAlt:['On Account'],
+ def:'شراء أو بيع على أن يتم السداد لاحقًا.',
+ ex:'بيع بضاعة على الحساب يزيد حساب العملاء.'},
+{cat:'ops', en:'Deposit', ar:'إيداع', alt:['ايداع'],
+ def:'وضع مبلغ نقدي في حساب البنك.',
+ ex:'إيداع 20,000ج في البنك: من ح/ البنك إلى ح/ الصندوق.'},
+{cat:'ops', en:'Withdraw', ar:'سحب',
+ def:'أخذ مبلغ من حساب البنك أو من أموال المنشأة.',
+ ex:'سحب الشريك بضاعة بسعر التكلفة لاستخدامه الشخصي.'},
+{cat:'ops', en:'Borrow', ar:'اقتراض',
+ def:'الحصول على مبلغ على أن يرد لاحقًا. المقترض مدين والمقرض دائن.',
+ ex:'اقترضت 500ج من زميلك فأنت مدين له وهو دائن.'},
+{cat:'ops', en:'Trade Discount', ar:'خصم تجاري',
+ def:'تخفيض من سعر القائمة يمنح وقت البيع، ولا يسجل في الدفاتر. يسجل السعر بعد الخصم فقط.',
+ ex:'فاتورة 1000ج بخصم تجاري 20%: تسجل 800ج فقط.'},
+{cat:'ops', en:'Cash Discount', ar:'خصم نقدي',
+ def:'خصم يمنح مقابل السداد المبكر ويسجل في الدفاتر (مسموح به عند البائع، ومكتسب عند المشتري).',
+ ex:'خصم نقدي 2% إذا تم السداد خلال 15 يومًا.'},
+{cat:'ops', en:'Prepare', ar:'إعداد', alt:['اعداد'],
+ def:'تجهيز القوائم أو التقارير المالية.',
+ ex:'إعداد ميزان المراجعة وقائمة الدخل.'},
+{cat:'ops', en:'Goods', ar:'بضاعة', alt:['البضاعة'],
+ def:'السلع التي تشتريها المنشأة بغرض إعادة بيعها.',
+ ex:'محل ملابس يشتري قمصانًا ليبيعها.'},
+{cat:'ops', en:'Customer', ar:'العميل', alt:['عميل','العملاء'], eAlt:['Client'],
+ def:'من يشتري البضاعة من الشركة بشكل متكرر، نقدًا أو بالأجل، وهو مرتبط بالنشاط الرئيسي.',
+ ex:'تاجر جملة يشتري منك كل أسبوع.'},
+{cat:'ops', en:'Consumer', ar:'الزبون', alt:['زبون'], eAlt:['Walk-in Customer'],
+ def:'من يشتري بشكل متقطع، وغالبًا مرة واحدة ويدفع نقدًا، ويكون مستهلكًا نهائيًا.',
+ ex:'شخص دخل المحل واشترى حذاءً واحدًا ومشى.'},
+{cat:'ops', en:'Suppliers', ar:'الموردون', alt:['الموردين','مورد','موردين','مورّدون'], eAlt:['Supplier','Vendors','Vendor'],
+ def:'من يبيع البضاعة للشركة بشكل متكرر، نقدًا أو بالأجل، وهو مرتبط بالنشاط الرئيسي.',
+ ex:'المصنع الذي تشتري منه بضاعتك كل شهر.'},
+{cat:'ops', en:'Debtors', ar:'المدينون', alt:['مدينون'],
+ def:'من تربطه بالشركة علاقة عرضية خارج النشاط الرئيسي، كأصحاب السلف. والعملاء يندرجون تحت المدينين.',
+ ex:'موظف أخذ سلفة 2000ج من الشركة.'},
+{cat:'ops', en:'Creditors', ar:'الدائنون', alt:['دائنون'],
+ def:'من يقدم خدماته للشركة خارج نشاطها الرئيسي، كالقروض والأصول الثابتة. والموردون يندرجون تحت الدائنين.',
+ ex:'البنك الذي أقرض الشركة مبلغًا لشراء آلة.'}
+);
+
+</script>
+<script>
+// المصطلحات: قائمة الدخل (مأخوذة من كتاب «مفكرة المحاسب»)
+(window.TERMS = window.TERMS || []).push(
+{cat:'income', en:'Income Statement', ar:'قائمة الدخل',
+ def:'قائمة تبين نتيجة أعمال المنشأة من ربح أو خسارة خلال فترة معينة.',
+ ex:'إيرادات السنة مطروحًا منها مصروفاتها تعطي صافي الربح.'},
+{cat:'income', en:'Revenues', ar:'الإيرادات', alt:['إيرادات','ايرادات','الايرادات'], eAlt:['Revenue'],
+ def:'الدخل الناتج من ممارسة الشركة نشاطها العادي، كبيع بضاعة أو تقديم خدمة.',
+ ex:'بيع بضاعة بـ 2000ج نقدًا يسجل إيرادًا.'},
+{cat:'income', en:'Expenses', ar:'المصروفات', alt:['مصروفات','مصاريف'], eAlt:['Expense'],
+ def:'تكلفة الخدمات التي تحصل عليها المنشأة من الغير لتمارس نشاطها وتحقق أهدافها.',
+ ex:'الرواتب وفواتير الكهرباء والإعلانات.'},
+{cat:'income', en:'Sales', ar:'المبيعات', alt:['مبيعات'],
+ def:'البضاعة المباعة للعملاء والخاصة بالنشاط الرئيسي للشركة.',
+ ex:'بيع بضاعة نقدًا: من ح/ الصندوق 2000 إلى ح/ المبيعات 2000.'},
+{cat:'income', en:'Sales Returns and Allowances', ar:'مردودات ومسموحات المبيعات',
+ def:'بضاعة مرتدة من العميل أو تخفيض يمنح له لعيب فيها. طبيعة الحساب مدينة، ويطرح من المبيعات.',
+ ex:'عميل رد بضاعة تالفة بـ 300ج.'},
+{cat:'income', en:'Sales Discount', ar:'خصم المبيعات', alt:['الخصم المسموح به','خصم مسموح به'],
+ def:'الخصم النقدي الذي يمنحه البائع للعميل عند السداد المبكر، ويطرح من المبيعات.',
+ ex:'عميل سدد خلال 15 يومًا فخصمنا له 2%.'},
+{cat:'income', en:'Net Sales', ar:'صافي المبيعات',
+ def:'المبيعات − (مردودات ومسموحات المبيعات + الخصم المسموح به).',
+ ex:'مبيعات 10,000 − مردودات 500 − خصم 200 = 9,300ج.'},
+{cat:'income', en:'Cost of Goods Sold', ar:'تكلفة البضاعة المباعة', eAlt:['COGS','Cost of Sales'],
+ def:'تكلفة البضاعة التي بيعت فعلًا = بضاعة أول المدة + صافي المشتريات − بضاعة آخر المدة.',
+ ex:'أول المدة 2000 + مشتريات 8000 − آخر المدة 3000 = 7000ج.'},
+{cat:'income', en:'Beginning Inventory', ar:'بضاعة أول المدة', alt:['مخزون أول المدة'],
+ def:'قيمة البضاعة الموجودة في المخزن في بداية الفترة المالية.',
+ ex:'في 1/1 كان المخزن يحتوي بضاعة بـ 2000ج.'},
+{cat:'income', en:'Purchases', ar:'المشتريات', alt:['مشتريات'],
+ def:'بضاعة مشتراة من الموردين وتخص النشاط الرئيسي. طبيعة الحساب مدينة.',
+ ex:'شراء بضاعة بـ 5000ج: من ح/ المشتريات إلى ح/ النقدية.'},
+{cat:'income', en:'Purchases Returns and Allowances', ar:'مردودات ومسموحات المشتريات',
+ def:'المردودات بضاعة تالفة ترد للمورد، والمسموحات بضاعة غير مطابقة للمواصفات يخصم عليها ولا ترد غالبًا. طبيعتها دائنة.',
+ ex:'رددنا للمورد بضاعة تالفة بـ 400ج.'},
+{cat:'income', en:'Purchases Discount', ar:'خصم المشتريات', alt:['الخصم المكتسب','خصم مكتسب'],
+ def:'الخصم النقدي الذي نحصل عليه من المورد عند السداد المبكر. يطرح من المشتريات.',
+ ex:'سددنا للمورد خلال المدة فخصم لنا 2%.'},
+{cat:'income', en:'Net Purchases', ar:'صافي المشتريات',
+ def:'المشتريات بعد طرح المردودات والمسموحات وخصم المشتريات. ويضاف إليها مصاريف النقل للداخل لتكتمل تكلفة المشتريات.',
+ ex:'مشتريات 8000 − مردودات 400 − خصم 100 = 7500ج.'},
+{cat:'income', en:'Transportation In', ar:'مصاريف نقل للداخل', alt:['مصروفات نقل للداخل','مصاريف النقل للداخل'], eAlt:['Freight In'],
+ def:'تكلفة نقل البضاعة المشتراة حتى مخازن المنشأة، وتضاف إلى تكلفة المشتريات.',
+ ex:'دفعنا 150ج لنقل البضاعة من المورد إلى المخزن.'},
+{cat:'income', en:'Ending Inventory', ar:'بضاعة آخر المدة', alt:['بضاعة اخر المدة','مخزون آخر المدة'],
+ def:'قيمة البضاعة التي لم تبع وبقيت في المخزن في نهاية الفترة، وتطرح عند حساب تكلفة المبيعات.',
+ ex:'عند الجرد وجدنا بضاعة بـ 3000ج.'},
+{cat:'income', en:'Gross Profit', ar:'مجمل الربح', alt:['مجمل الدخل'], eAlt:['Gross Income'],
+ def:'صافي المبيعات − تكلفة البضاعة المباعة. الربح قبل المصروفات التشغيلية.',
+ ex:'صافي مبيعات 9,300 − تكلفة 7,000 = مجمل ربح 2,300ج.'},
+{cat:'income', en:'Operating Expenses', ar:'مصروفات تشغيلية', alt:['المصروفات التشغيلية'], eAlt:['Operation Expenses'],
+ def:'المصروفات اللازمة لتشغيل النشاط، وهي البيعية والإدارية والعمومية.',
+ ex:'الرواتب والإيجار والإعلان.'},
+{cat:'income', en:'Selling Expenses', ar:'مصروفات بيعية', alt:['مصروفات تسويقية','المصروفات البيعية'],
+ def:'مصروفات خاصة بتسويق وبيع المنتجات.',
+ ex:'الدعاية والإعلان وعمولة مندوبي المبيعات.'},
+{cat:'income', en:'Transportation Out', ar:'مصروفات نقل للخارج', alt:['مصاريف نقل للخارج'], eAlt:['Freight Out'],
+ def:'تكلفة نقل البضاعة المباعة من المنشأة إلى العميل، وتعتبر مصروف بيع.',
+ ex:'دفعنا 100ج لتوصيل الطلب إلى العميل.'},
+{cat:'income', en:'General and Administrative Expenses', ar:'مصروفات إدارية وعمومية', alt:['مصروفات ادارية وعمومية','المصروفات الإدارية والعمومية'], eAlt:['General and Administrative','G&A'],
+ def:'مصروفات تسيير العمل الإداري للمنشأة.',
+ ex:'رواتب الإدارة وفواتير الكهرباء والمياه والنظافة.'},
+{cat:'income', en:'Net Income from Operations', ar:'صافي الربح من العمليات التشغيلية', eAlt:['Net Income from operation'],
+ def:'مجمل الربح − المصروفات التشغيلية. الربح الناتج من النشاط الأساسي قبل البنود الأخرى.',
+ ex:'مجمل ربح 2,300 − مصروفات تشغيلية 1,200 = 1,100ج.'},
+{cat:'income', en:'Other Revenue', ar:'إيرادات أخرى', alt:['ايرادات اخرى','الإيرادات الأخرى'],
+ def:'مبالغ ناتجة عن أي شيء بخلاف النشاط الرئيسي.',
+ ex:'بيع خردة أو إيجار طابق خاص بالشركة.'},
+{cat:'income', en:'Rent Revenue', ar:'إيرادات الإيجار', alt:['ايرادات الايجار','إيراد الإيجار','ايراد الايجار'],
+ def:'إيراد ناتج عن تأجير ممتلكات المنشأة للغير.',
+ ex:'تأجير الشركة طابقًا فارغًا بـ 4000ج شهريًا.'},
+{cat:'income', en:'Interest Revenue and Dividends', ar:'إيراد الأوراق المالية', alt:['ايراد الاوراق المالية','إيرادات الأوراق المالية'], eAlt:['Interest Revenue Dividends','Interest Revenue'],
+ def:'فوائد وتوزيعات أرباح تحصل عليها المنشأة من استثماراتها المالية.',
+ ex:'توزيعات أرباح من أسهم تملكها الشركة.'},
+{cat:'income', en:'Gain on Sale of Assets', ar:'أرباح بيع الأصول الثابتة', alt:['ارباح بيع الاصول الثابتة'], eAlt:['Gain on sales of Assets'],
+ def:'الربح الناتج عندما يزيد سعر بيع الأصل الثابت عن قيمته الدفترية.',
+ ex:'بعنا سيارة قيمتها الدفترية 4000ج بـ 5000ج فالربح 1000ج.'},
+{cat:'income', en:'Gain on Disposal', ar:'أرباح استبدال الأصول الثابتة', alt:['ارباح من استبدال الاصول الثابتة','أرباح من استبدال الأصول الثابتة'],
+ def:'الربح الناتج من التخلص من أصل ثابت أو استبداله بأصل آخر.',
+ ex:'استبدال آلة قديمة بأخرى بسعر أعلى من قيمتها الدفترية.'},
+{cat:'income', en:'Other Expenses', ar:'مصروفات أخرى', alt:['المصروفات الأخرى','مصاريف اخرى'],
+ def:'مصروفات لا تتعلق بالنشاط الرئيسي للمنشأة.',
+ ex:'فوائد القروض وخسائر بيع الأصول.'},
+{cat:'income', en:'Interest Expense', ar:'فوائد مدينة', eAlt:['Inter Expenses'], alt:['فوائد القروض'],
+ def:'الفوائد التي تدفعها المنشأة على القروض التي اقترضتها.',
+ ex:'دفعنا للبنك 1000ج فائدة على القرض.'},
+{cat:'income', en:'Loss on Sale of Assets', ar:'خسائر بيع الأصول الثابتة',
+ def:'الخسارة الناتجة عندما يقل سعر بيع الأصل الثابت عن قيمته الدفترية.',
+ ex:'بعنا آلة قيمتها الدفترية 6000ج بـ 4500ج فالخسارة 1500ج.'},
+{cat:'income', en:'Bad Debts', ar:'ديون معدومة', alt:['الديون المعدومة'],
+ def:'مبالغ على العملاء تأكدنا أنه لا يمكن تحصيلها، وتسجل كمصروف.',
+ ex:'عميل أفلس ولم نستطع تحصيل 700ج منه.'},
+{cat:'income', en:'Income Tax', ar:'ضريبة الدخل',
+ def:'الضريبة المفروضة على أرباح الشركات والأفراد.',
+ ex:'ضريبة الدخل تحسب على صافي الربح قبل الضريبة.'},
+{cat:'income', en:'Net Income', ar:'صافي الربح', alt:['صافي الدخل'],
+ def:'الربح النهائي بعد طرح كل المصروفات والخسائر والضرائب من كل الإيرادات والأرباح.',
+ ex:'إجمالي الإيرادات 12,000 − إجمالي المصروفات 9,000 = 3,000ج.'},
+{cat:'income', en:'Net Loss', ar:'صافي الخسارة',
+ def:'تحدث عندما تزيد المصروفات على الإيرادات خلال الفترة.',
+ ex:'إيرادات 8,000 ومصروفات 9,500 فصافي الخسارة 1,500ج.'},
+{cat:'income', en:'Capital Expenditure', ar:'مصروفات رأسمالية', alt:['المصروفات الرأسمالية'],
+ def:'مصروفات تزيد الطاقة الإنتاجية للأصول الثابتة، وتتحول إلى أصل بدل أن تحمل على قائمة الدخل.',
+ ex:'شراء ماكينة جديدة أو توسعة المصنع.'},
+{cat:'income', en:'Revenue Expenditure', ar:'مصروفات إيرادية', alt:['المصروفات الإيرادية'],
+ def:'مصروفات تتعلق بتشغيل النشاط اليومي وتحمل على قائمة الدخل في نفس الفترة.',
+ ex:'الرواتب وفواتير الكهرباء والصيانة العادية.'},
+{cat:'income', en:'Depreciation Expense', ar:'مصروف الإهلاك', alt:['مصروف الاهلاك','مصروف الاستهلاك','مصروف الإستهلاك'],
+ def:'مقدار النقص في القيمة الدفترية للأصل خلال الفترة الحالية، ويظهر في قائمة الدخل.',
+ ex:'آلة بـ 600,000ج بمعدل 25% تحمل 150,000ج مصروف إهلاك سنويًا.'}
+);
+
+</script>
+<script>
+// المصطلحات: الميزانية — الأصول، الخصوم، حقوق الملكية (مأخوذة من كتاب «مفكرة المحاسب»)
+(window.TERMS = window.TERMS || []).push(
+// ---------- الأصول ----------
+{cat:'assets', en:'Balance Sheet', ar:'الميزانية العمومية', alt:['الميزانية'],
+ def:'قائمة تبين ما تملكه المنشأة (الأصول) وما عليها (الخصوم وحقوق الملكية) في لحظة معينة.',
+ ex:'ميزانية في 31/12 تبين أصولًا بـ 1,000,000ج.'},
+{cat:'assets', en:'Statement of Financial Position', ar:'قائمة المركز المالي', eAlt:['Statement of Financial position'],
+ def:'الاسم الآخر للميزانية العمومية، وتظهر فيها الأصول والخصوم وحقوق الملكية.',
+ ex:'تعد في نهاية كل فترة مالية مع قائمة الدخل.'},
+{cat:'assets', en:'Assets', ar:'الأصول', alt:['أصول','الموجودات','اصول'],
+ def:'كل ما تمتلكه المنشأة من موارد اقتصادية. طبيعتها مدينة.',
+ ex:'النقدية والبضاعة والسيارات والمباني.'},
+{cat:'assets', en:'Current Assets', ar:'الأصول المتداولة', alt:['اصول متداولة'],
+ def:'أصول نقدية أو يتوقع تحويلها إلى نقدية خلال الفترة المالية اللاحقة.',
+ ex:'الصندوق والبنك والعملاء والبضاعة وأوراق القبض.'},
+{cat:'assets', en:'Cash', ar:'النقدية', alt:['الخزينة','الصندوق','نقدية','خزينة'],
+ def:'الأموال السائلة الموجودة في الصندوق وحساب البنك.',
+ ex:'رصيد الصندوق 15,000ج.'},
+{cat:'assets', en:'Accounts Receivable', ar:'مدينون', alt:['المدينون','العملاء'], eAlt:['Accounts Receivable (A/R)','A/R','AR'],
+ def:'مبالغ مستحقة للمنشأة على عملائها نتيجة بيع بالأجل. أصل متداول.',
+ ex:'بعنا لعميل بـ 3000ج على الحساب فيزيد رصيد المدينين.'},
+{cat:'assets', en:'Notes Receivable', ar:'أوراق القبض', alt:['اوراق قبض','أوراق قبض'],
+ def:'كمبيالات أو سندات إذنية لصالح المنشأة تستحق في تاريخ معين. أصل متداول.',
+ ex:'بعنا بضاعة مقابل كمبيالة تستحق بعد 3 شهور.'},
+{cat:'assets', en:'Fixed Assets', ar:'الأصول الثابتة', alt:['اصول ثابتة'],
+ def:'أصول تمتلكها المنشأة لتساعدها في نشاطها وتستخدمها عدة سنوات، وليس بغرض إعادة بيعها.',
+ ex:'الأراضي والمباني والأثاث والآلات وأجهزة الكمبيوتر.'},
+{cat:'assets', en:'Tangible Assets', ar:'أصول ملموسة', alt:['الأصول الملموسة'],
+ def:'أصول ثابتة لها كيان مادي يمكن لمسه.',
+ ex:'مبنى المصنع وخط الإنتاج.'},
+{cat:'assets', en:'Intangible Assets', ar:'أصول غير ملموسة', alt:['الأصول غير الملموسة'],
+ def:'أصول ثابتة لا كيان مادي لها.',
+ ex:'شهرة المحل والعلامة التجارية وحقوق الاختراع.'},
+{cat:'assets', en:'Depreciation', ar:'الإهلاك', alt:['الاهلاك','الاستهلاك','الإستهلاك','إهلاك','استهلاك'],
+ def:'توزيع تكلفة الأصل الثابت على سنوات عمره الإنتاجي.',
+ ex:'سيارة بـ 100,000ج عمرها 5 سنوات تهلك 20,000ج كل سنة.'},
+{cat:'assets', en:'Accumulated Depreciation', ar:'مجمع الإهلاك', alt:['مجمع الاهلاك','مجمع الاستهلاك','مجمع استهلاك','مجمع الإستهلاك'],
+ def:'مجموع مصروف الإهلاك للفترة الحالية والفترات السابقة، ويظهر مخصومًا من تكلفة الأصل في الميزانية.',
+ ex:'بعد سنتين: 20,000 + 20,000 = 40,000ج.'},
+{cat:'assets', en:'Book Value', ar:'القيمة الدفترية',
+ def:'تكلفة الأصل − مجمع الإهلاك.',
+ ex:'سيارة بـ 34,000ج ومجمع إهلاكها 30,000ج قيمتها الدفترية 4,000ج.'},
+{cat:'assets', en:'Prepaid Expenses', ar:'مصروفات مقدمة', alt:['مصروف مقدم','المصروفات المقدمة'], eAlt:['Unearned Expenses'],
+ def:'مبالغ دفعت مقدمًا لخدمات ستستفيد منها في فترات قادمة. تسجل كأصل.',
+ ex:'دفعنا إيجار سنة كاملة 30,000ج في بدايتها.'},
+{cat:'assets', en:'Accrued Revenues', ar:'إيرادات مستحقة', alt:['ايرادات مستحقة','ايراد مستحق','إيراد مستحق'],
+ def:'إيرادات استحقت للمنشأة في الفترة الحالية ولم تقبض بعد. تسجل كأصل.',
+ ex:'فائدة وديعة استحقت في ديسمبر وتقبض في يناير.'},
+{cat:'assets', en:'Inventory', ar:'المخزون', alt:['مخزون','المخزون السلعي'],
+ def:'البضاعة الموجودة في المخازن وجاهزة للبيع. أصل متداول.',
+ ex:'مخزن فيه 500 قطعة بتكلفة 40ج للقطعة.'},
+
+// ---------- الخصوم وحقوق الملكية ----------
+{cat:'liab', en:'Liabilities', ar:'الخصوم', alt:['خصوم','الالتزامات','الالتزامات'],
+ def:'كل الالتزامات والمبالغ المستحقة على المنشأة تجاه الغير. طبيعتها دائنة.',
+ ex:'قروض البنك والموردون وأوراق الدفع.'},
+{cat:'liab', en:'Short Term Liabilities', ar:'خصوم قصيرة الأجل', alt:['خصوم قصيرة الاجل','الخصوم قصيرة الأجل','الخصوم المتداولة'], eAlt:['Current Liabilities'],
+ def:'التزامات يجب سدادها خلال الفترة المالية اللاحقة (أقل من سنة).',
+ ex:'الموردون وأوراق الدفع ومصروف مستحق وإيراد مقدم.'},
+{cat:'liab', en:'Long Term Liabilities', ar:'خصوم طويلة الأجل', alt:['خصوم طويلة الاجل','الخصوم طويلة الأجل'],
+ def:'التزامات يتوجب سدادها خلال أكثر من سنة مالية.',
+ ex:'القروض طويلة الأجل والسندات.'},
+{cat:'liab', en:'Long Term Loans', ar:'قروض طويلة الأجل', alt:['قروض طويلة الاجل','القروض طويلة الأجل'],
+ def:'أموال اقترضتها المنشأة وتسدد على أكثر من سنة.',
+ ex:'قرض بنكي لشراء مصنع يسدد على 10 سنوات.'},
+{cat:'liab', en:'Notes Payable', ar:'أوراق الدفع', alt:['اوراق دفع','أوراق دفع'],
+ def:'كمبيالات أو سندات إذنية على المنشأة لصالح الغير. من حسابات الخصوم.',
+ ex:'اشترينا بضاعة وحررنا كمبيالة تستحق بعد شهرين.'},
+{cat:'liab', en:'Unearned Revenue', ar:'إيرادات مقدمة', alt:['ايرادات مقدمة','إيراد مقدم','ايراد مقدم','الإيرادات المقدمة'],
+ def:'مبالغ قبضتها المنشأة مقدمًا عن خدمات لم تؤدها بعد. تسجل كالتزام.',
+ ex:'مستأجر دفع إيجار سنة كاملة 12,000ج وانتهى منها شهر واحد.'},
+{cat:'liab', en:'Accrued Expenses', ar:'مصروفات مستحقة', alt:['مصروف مستحق','المصروفات المستحقة'],
+ def:'مصروفات استحقت على المنشأة في الفترة الحالية ولم تدفع بعد. تسجل كالتزام.',
+ ex:'رواتب شهر ديسمبر تدفع في يناير.'},
+{cat:'liab', en:'Other Liabilities', ar:'خصوم أخرى', alt:['خصوم اخرى','الخصوم الأخرى'],
+ def:'التزامات لا تندرج تحت الأنواع الرئيسية السابقة.',
+ ex:'تأمينات مستلمة من العملاء.'},
+{cat:'liab', en:'Bonds', ar:'السندات', alt:['سندات'],
+ def:'أوراق دين تصدرها المنشأة لتقترض من المستثمرين وتسدد في تاريخ معين مع فوائد. من الخصوم طويلة الأجل.',
+ ex:'أصدرت الشركة سندات بقيمة 5,000,000ج لمدة 7 سنوات.'},
+{cat:'liab', en:"Owners' Equity", ar:'حقوق الملكية', eAlt:["Owner's Equity",'Owners Equity','Equity'],
+ def:'التزامات المنشأة تجاه أصحابها (الشركاء) = الأصول − الخصوم. طبيعتها دائنة.',
+ ex:'رأس المال + الأرباح − المسحوبات.'},
+{cat:'liab', en:'Capital', ar:'رأس المال',
+ def:'المبلغ الذي يدفعه الملاك للبدء في المشروع، ويدخل ضمن حقوق الملكية.',
+ ex:'بدأ الشريكان المشروع برأس مال 350,000ج.'},
+{cat:'liab', en:"Owner's Drawings", ar:'المسحوبات الشخصية', alt:['مسحوبات شخصية','مسحوبات'], eAlt:['Owners Drawings','Drawings','Owner Drawings'],
+ def:'ما يسحبه المالك من أموال المنشأة لاستخدامه الشخصي، ويقلل حقوق الملكية. طبيعتها مدينة.',
+ ex:'سحب المالك 5000ج لمصروفاته الخاصة.'},
+{cat:'liab', en:'Retained Earnings', ar:'الأرباح المحتجزة', alt:['الارباح المحتجزة','الأرباح المحجوزة','الارباح المحجوزة','رأس المال المكتسب'],
+ def:'الأرباح التي حققتها الشركة ولم توزع على الملاك وأعيد استثمارها فيها.',
+ ex:'شركة ربحت 500,000ج ووزعت 200,000ج فبقي 300,000ج محتجزًا.'},
+{cat:'liab', en:'Working Capital', ar:'رأس المال العامل',
+ def:'الأصول المتداولة − الخصوم قصيرة الأجل. يقيس قدرة المنشأة على سداد التزاماتها القريبة.',
+ ex:'أصول متداولة 500,000 − خصوم قصيرة 300,000 = 200,000ج.'}
+);
+
+</script>
+<script>
+// تمارين الفهم: طبيعة الحسابات وقيود اليومية (من فصول 3 و4 و5 و7 في «مفكرة المحاسب»)
+window.TYPES = {
+  asset:   {ar:'الأصول',        en:'Assets',    nature:'debit',  rule:'الأصول مدينة بطبيعتها: تزيد بالمدين وتنقص بالدائن.'},
+  liab:    {ar:'الخصوم',        en:'Liabilities', nature:'credit', rule:'الخصوم دائنة بطبيعتها: تزيد بالدائن وتنقص بالمدين.'},
+  equity:  {ar:'حقوق الملكية',  en:"Owners' Equity", nature:'credit', rule:'حقوق الملكية دائنة بطبيعتها: تزيد بالدائن وتنقص بالمدين.'},
+  expense: {ar:'المصروفات',     en:'Expenses',  nature:'debit',  rule:'المصروفات مدينة بطبيعتها: تزيد بالمدين وتنقص بالدائن.'},
+  revenue: {ar:'الإيرادات',     en:'Revenues',  nature:'credit', rule:'الإيرادات دائنة بطبيعتها: تزيد بالدائن وتنقص بالمدين.'}
+};
+
+// type: نوع الحساب. nature: طبيعته. only: لو الحساب يظهر في تمرين واحد فقط.
+window.ACCOUNTS = [
+  {en:'Cash', ar:'النقدية', type:'asset', nature:'debit', why:'ما تملكه المنشأة من سيولة، فهو أصل والأصول مدينة.'},
+  {en:'Accounts Receivable', ar:'المدينون (العملاء)', type:'asset', nature:'debit', why:'مبلغ مستحق لنا عند العملاء، فهو أصل.'},
+  {en:'Notes Receivable', ar:'أوراق القبض', type:'asset', nature:'debit', why:'كمبيالات لصالحنا، تعتبر من حسابات الأصول.'},
+  {en:'Furniture', ar:'الأثاث', type:'asset', nature:'debit', why:'أصل ثابت نستخدمه في النشاط ولا نعيد بيعه.'},
+  {en:'Equipment', ar:'المعدات', type:'asset', nature:'debit', why:'أصل ثابت يساعد المنشأة في مزاولة نشاطها.'},
+  {en:'Land', ar:'الأراضي', type:'asset', nature:'debit', why:'أصل ثابت ملموس تمتلكه المنشأة.'},
+  {en:'Inventory', ar:'المخزون', type:'asset', nature:'debit', why:'بضاعة نملكها وجاهزة للبيع، فهي أصل متداول.'},
+  {en:'Prepaid Rent', ar:'إيجار مقدم', type:'asset', nature:'debit', why:'دفعنا مقدمًا وسنستفيد لاحقًا، فيسجل كأصل.'},
+  {en:'Accrued Revenues', ar:'إيراد مستحق', type:'asset', nature:'debit', why:'إيراد استحق لنا ولم نقبضه، فهو أصل.'},
+  {en:'Accounts Payable (Suppliers)', ar:'الموردون', type:'liab', nature:'credit', why:'نحن مدينون لهم بثمن البضاعة، فهو التزام علينا.'},
+  {en:'Notes Payable', ar:'أوراق الدفع', type:'liab', nature:'credit', why:'كمبيالات علينا لصالح الغير، من حسابات الخصوم.'},
+  {en:'Long Term Loans', ar:'قروض طويلة الأجل', type:'liab', nature:'credit', why:'دين علينا نسدده على أكثر من سنة.'},
+  {en:'Accrued Salaries', ar:'رواتب مستحقة', type:'liab', nature:'credit', why:'استحقت علينا ولم ندفعها بعد، فهي التزام.'},
+  {en:'Unearned Revenue', ar:'إيراد مقدم', type:'liab', nature:'credit', why:'قبضنا المبلغ ولم نؤد الخدمة بعد، فعلينا التزام.'},
+  {en:'Capital', ar:'رأس المال', type:'equity', nature:'credit', why:'ما دفعه الملاك للمشروع، فهو التزام على المنشأة تجاههم.'},
+  {en:"Owner's Drawings", ar:'المسحوبات الشخصية', type:'equity', nature:'debit', why:'تقلل حقوق الملكية، فطبيعتها عكس طبيعة الحقوق: مدينة.'},
+  {en:'Retained Earnings', ar:'الأرباح المحتجزة', type:'equity', nature:'credit', why:'أرباح لم توزع على الملاك، فتزيد حقوقهم.'},
+  {en:'Salaries Expense', ar:'الرواتب والأجور', type:'expense', nature:'debit', why:'خدمة حصلنا عليها من العاملين، والمصروفات مدينة.'},
+  {en:'Rent Expense', ar:'مصروف الإيجار', type:'expense', nature:'debit', why:'تكلفة استخدام مكان، والمصروفات مدينة.'},
+  {en:'Electricity Expense', ar:'مصروف الكهرباء', type:'expense', nature:'debit', why:'من المصروفات الإدارية والعمومية، فهو مدين.'},
+  {en:'Advertising Expense', ar:'مصروف الإعلان', type:'expense', nature:'debit', why:'مصروف تسويقي، والمصروفات مدينة.'},
+  {en:'Bad Debts', ar:'ديون معدومة', type:'expense', nature:'debit', why:'خسارة من عملاء لم نستطع التحصيل منهم، تسجل كمصروف.'},
+  {en:'Interest Expense', ar:'فوائد مدينة', type:'expense', nature:'debit', why:'مصروف مالي نتيجة القروض، فهو مدين.'},
+  {en:'Depreciation Expense', ar:'مصروف الإهلاك', type:'expense', nature:'debit', why:'نقص قيمة الأصل يحمل على قائمة الدخل كمصروف.'},
+  {en:'Sales', ar:'المبيعات', type:'revenue', nature:'credit', why:'دخل من النشاط الرئيسي، والإيرادات دائنة.'},
+  {en:'Rent Revenue', ar:'إيرادات الإيجار', type:'revenue', nature:'credit', why:'دخل من تأجير ممتلكات المنشأة، فهو دائن.'},
+  {en:'Interest Revenue', ar:'إيراد الفوائد', type:'revenue', nature:'credit', why:'دخل مالي، والإيرادات دائنة.'},
+  {en:'Purchases', ar:'المشتريات', nature:'debit', only:'nature', why:'بضاعة دخلت المنشأة (الآخذ)، فطبيعتها مدينة.'},
+  {en:'Transportation In', ar:'مصاريف نقل للداخل', nature:'debit', only:'nature', why:'تضاف إلى تكلفة المشتريات، فهي مدينة.'},
+  {en:'Purchases Returns and Allowances', ar:'مردودات ومسموحات المشتريات', nature:'credit', only:'nature', why:'عكس المشتريات (المدينة)، فتأتي دائنة.'},
+  {en:'Purchases Discount', ar:'خصم المشتريات', nature:'credit', only:'nature', why:'تخفيض من المشتريات (المدينة)، فهو دائن.'},
+  {en:'Sales Returns and Allowances', ar:'مردودات ومسموحات المبيعات', nature:'debit', only:'nature', why:'عكس المبيعات (الدائنة)، فتأتي مدينة.'},
+  {en:'Sales Discount', ar:'خصم المبيعات', nature:'debit', only:'nature', why:'تخفيض من المبيعات (الدائنة)، فهو مدين.'},
+  {en:'Accumulated Depreciation', ar:'مجمع الإهلاك', nature:'credit', only:'nature', why:'يخفض قيمة الأصل (المدين)، فطبيعته عكسه: دائن.'}
+];
+
+// قيود اليومية: ماذا يكون المدين وماذا يكون الدائن؟
+window.ENTRIES = [
+  {s:'اشترينا بضاعة بـ 5000ج نقدًا.', dr:'المشتريات', cr:'النقدية', why:'المشتريات أخذت البضاعة فهي مدينة، والنقدية أعطت المبلغ فهي دائنة.'},
+  {s:'بعنا بضاعة بـ 2000ج نقدًا.', dr:'النقدية', cr:'المبيعات', why:'النقدية زادت (أصل = مدين)، والمبيعات إيراد فهي دائنة.'},
+  {s:'اشترينا بضاعة بـ 3000ج على الحساب من المورد.', dr:'المشتريات', cr:'الموردون', why:'المشتريات مدينة، وزاد التزامنا تجاه المورد فهو دائن.'},
+  {s:'بعنا بضاعة بـ 4000ج لعميل على الحساب.', dr:'المدينون (العملاء)', cr:'المبيعات', why:'زاد حق المنشأة عند العميل (أصل = مدين)، والمبيعات دائنة.'},
+  {s:'دفعنا إيجار الشهر 1500ج نقدًا.', dr:'مصروف الإيجار', cr:'النقدية', why:'المصروف مدين، والنقدية نقصت فهي دائنة.'},
+  {s:'بدأ الشريك المشروع بـ 350,000ج نقدًا.', dr:'النقدية', cr:'رأس المال', why:'دخلت نقدية (مدين)، ورأس المال حق للملاك (دائن).'},
+  {s:'حصلنا على قرض طويل الأجل 100,000ج في حساب البنك.', dr:'البنك', cr:'قروض طويلة الأجل', why:'البنك أصل زاد (مدين)، والقرض التزام (دائن).'},
+  {s:'اشترينا أثاثًا بـ 5000ج نقدًا.', dr:'الأثاث', cr:'النقدية', why:'الأثاث أصل ثابت زاد (مدين)، والنقدية نقصت (دائن).'},
+  {s:'سحب المالك 2000ج من الصندوق لاستخدامه الشخصي.', dr:'المسحوبات الشخصية', cr:'النقدية', why:'المسحوبات تقلل حقوق الملكية فهي مدينة، والنقدية دائنة.'},
+  {s:'حصلنا 1000ج نقدًا من عميل كان عليه دين.', dr:'النقدية', cr:'المدينون (العملاء)', why:'النقدية زادت (مدين)، ودين العميل نقص (دائن).'},
+  {s:'سددنا للمورد 3000ج نقدًا.', dr:'الموردون', cr:'النقدية', why:'التزامنا نقص (مدين)، والنقدية نقصت (دائن).'},
+  {s:'أودعنا 20,000ج من الصندوق في البنك.', dr:'البنك', cr:'النقدية', why:'البنك زاد (مدين)، والصندوق نقص (دائن).'},
+  {s:'رد العميل بضاعة تالفة بـ 300ج كنا قد بعناها له على الحساب.', dr:'مردودات ومسموحات المبيعات', cr:'المدينون (العملاء)', why:'مردودات المبيعات مدينة، ودين العميل نقص (دائن).'},
+  {s:'استحقت رواتب 20,000ج ولم تدفع بعد.', dr:'الرواتب والأجور', cr:'رواتب مستحقة', why:'المصروف مدين، والتزامنا بالدفع لاحقًا دائن.'}
+];
+// حسابات إضافية تظهر كاختيارات خاطئة
+window.ENTRY_POOL = ['النقدية','البنك','المبيعات','المشتريات','الموردون','المدينون (العملاء)','رأس المال','الأثاث','مصروف الإيجار','المسحوبات الشخصية','قروض طويلة الأجل','الرواتب والأجور','رواتب مستحقة','أوراق الدفع','أوراق القبض','مصروف الكهرباء','الأراضي','إيراد مقدم'];
+
+</script>
+<script>
+// نواة الموقع: الحالة، التكرار المتباعد، النقاط، النطق، التنقل
+(function () {
+'use strict';
+const A = window.App = {};
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+A.$ = $; A.$$ = $$; A.esc = esc; A.shuffle = shuffle;
+A.rnd = n => Math.floor(Math.random() * n);
+
+// ---------- المصطلحات ----------
+A.CATS = [
+  {id:'basics', ar:'أساسيات المحاسبة'},
+  {id:'books',  ar:'الدفاتر والقيود'},
+  {id:'ops',    ar:'العمليات وأطراف التعامل'},
+  {id:'income', ar:'قائمة الدخل'},
+  {id:'assets', ar:'الميزانية: الأصول'},
+  {id:'liab',   ar:'الميزانية: الخصوم والملكية'}
+];
+A.catName = id => (A.CATS.find(c => c.id === id) || {ar: ''}).ar;
+A.T = (window.TERMS || []).map((t, i) => Object.assign({}, t, {
+  i: i, id: t.en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}));
+A.byId = {}; A.T.forEach(t => { A.byId[t.id] = t; });
+A.arSay = t => t.ar.replace(/\(.*?\)/g, '').replace(/[«»]/g, '').trim();
+
+// ---------- الحفظ ----------
+const KEY = 'acc-terms-v1';
+const blank = () => ({v:1, p:{}, xp:0, streak:{last:'', n:0, best:0}, daily:{d:'', n:0}, goal:20,
+  pred:{hit:0, total:0}, set:{cat:'all', dir:'en2ar', auto:true, speed:0.8, vEn:'', vAr:''}, best:{quiz:0, blitz:0}});
+function load() {
+  const b = blank();
+  try {
+    const r = localStorage.getItem(KEY);
+    if (r) { const o = JSON.parse(r); return Object.assign(b, o, {set: Object.assign(b.set, o.set || {})}); }
+  } catch (e) {}
+  return b;
+}
+const S = A.S = load();
+let saveT = 0;
+function flush() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+A.save = () => { clearTimeout(saveT); saveT = setTimeout(flush, 150); };
+window.addEventListener('pagehide', flush);
+A.reset = () => { try { localStorage.removeItem(KEY); } catch (e) {} const b = blank(); Object.keys(S).forEach(k => delete S[k]); Object.assign(S, b); };
+
+// ---------- التاريخ والسلسلة اليومية ----------
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => dkey(new Date());
+const yesterday = () => dkey(new Date(Date.now() - 864e5));
+function rollDay() { if (S.daily.d !== today()) S.daily = {d: today(), n: 0}; }
+function touchStreak() {
+  if (S.streak.last === today()) return;
+  S.streak.n = S.streak.last === yesterday() ? S.streak.n + 1 : 1;
+  S.streak.last = today();
+  S.streak.best = Math.max(S.streak.best, S.streak.n);
+}
+A.streakNow = () => (S.streak.last === today() || S.streak.last === yesterday()) ? S.streak.n : 0;
+A.dailyN = () => { rollDay(); return S.daily.n; };
+
+// ---------- النقاط والمستويات ----------
+const LV = [0, 80, 200, 400, 700, 1100, 1700, 2500, 3500];
+const LN = ['متدرب', 'كاتب حسابات', 'محاسب مبتدئ', 'محاسب', 'محاسب أول', 'مراجع حسابات', 'رئيس حسابات', 'مدير مالي', 'CFO'];
+A.level = xp => { let l = 0; for (let i = 0; i < LV.length; i++) if (xp >= LV[i]) l = i; return l; };
+A.levelName = l => LN[l];
+A.levelProgress = () => {
+  const l = A.level(S.xp);
+  if (l >= LV.length - 1) return {l: l, pct: 100, need: 0};
+  return {l: l, pct: Math.round((S.xp - LV[l]) / (LV[l + 1] - LV[l]) * 100), need: LV[l + 1] - S.xp};
+};
+A.addXp = n => {
+  const before = A.level(S.xp);
+  S.xp += n; A.save(); A.renderTop();
+  const after = A.level(S.xp);
+  if (after > before) A.toast('ترقية! بقيت «' + LN[after] + '»', true);
+};
+
+// ---------- التكرار المتباعد (صناديق ليتنر) ----------
+const M = 6e4, D = 864e5;
+const INT = [0, 5 * M, D, 3 * D, 7 * D, 21 * D];
+A.getP = id => S.p[id] || null;
+A.box = id => (S.p[id] && S.p[id].n) ? S.p[id].b : 0;
+A.status = id => { const p = S.p[id]; if (!p || !p.n) return 'new'; return p.b >= 4 ? 'mastered' : 'learning'; };
+A.grade = (id, q) => {
+  const p = S.p[id] || (S.p[id] = {b:0, due:0, n:0, ok:0, no:0});
+  const now = Date.now();
+  p.n++;
+  if (q === 'again') { p.b = 1; p.no++; p.due = now + INT[1]; }
+  else if (q === 'hard') { p.b = Math.max(1, p.b); p.ok++; p.due = now + Math.max(INT[1], INT[p.b] / 2); }
+  else { p.ok++; p.b = p.b === 0 ? 2 : Math.min(5, p.b + 1); p.due = now + INT[p.b]; }
+  rollDay(); S.daily.n++; touchStreak(); A.save(); A.renderTop();
+};
+A.nextIn = (id, q) => {
+  let b = (S.p[id] && S.p[id].n) ? S.p[id].b : 0;
+  if (q === 'again') return INT[1];
+  if (q === 'hard') { b = Math.max(1, b); return Math.max(INT[1], INT[b] / 2); }
+  b = b === 0 ? 2 : Math.min(5, b + 1); return INT[b];
+};
+A.fmtIn = ms => {
+  if (ms < 60 * M) return Math.max(1, Math.round(ms / M)) + ' دقايق';
+  if (ms < D) return Math.round(ms / (60 * M)) + ' ساعة';
+  const d = Math.round(ms / D);
+  return d === 1 ? 'يوم' : d === 2 ? 'يومين' : d <= 10 ? d + ' أيام' : d + ' يوم';
+};
+A.scopeTerms = () => S.set.cat === 'all' ? A.T : A.T.filter(t => t.cat === S.set.cat);
+A.dueTerms = terms => terms.filter(t => { const p = S.p[t.id]; return p && p.n && p.due <= Date.now(); })
+  .sort((a, b) => S.p[a.id].due - S.p[b.id].due);
+A.newTerms = terms => terms.filter(t => !(S.p[t.id] && S.p[t.id].n));
+A.buildQueue = (terms, newMax, max) => A.dueTerms(terms).concat(A.newTerms(terms).slice(0, newMax == null ? 8 : newMax)).slice(0, max || 24);
+A.weakFirst = (terms, n) => shuffle(terms).sort((a, b) => A.box(a.id) - A.box(b.id)).slice(0, n);
+A.counts = terms => {
+  const c = {new:0, learning:0, mastered:0, due:0};
+  terms.forEach(t => { c[A.status(t.id)]++; });
+  c.due = A.dueTerms(terms).length;
+  return c;
+};
+
+// ---------- الإجابات المكتوبة ----------
+const AR_DIAC = /[ً-ٰٟـ]/g;
+A.normAr = s => String(s).replace(AR_DIAC, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[^ء-ي0-9 ]/g, ' ').split(/\s+/).filter(Boolean).map(w => (w.length > 3 && w.indexOf('ال') === 0) ? w.slice(2) : w).join(' ');
+A.normEn = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({length: n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+A.variants = (t, lang) => {
+  const base = lang === 'ar' ? [t.ar].concat(t.alt || []) : [t.en].concat(t.eAlt || []);
+  const out = [];
+  base.forEach(v => { out.push(v); const np = v.replace(/\(.*?\)/g, '').trim(); if (np && np !== v) out.push(np); });
+  return out;
+};
+// يرجع 'ok' أو 'near' أو 'bad'
+A.check = (input, t, lang) => {
+  const nf = lang === 'ar' ? A.normAr : A.normEn;
+  const x = nf(input); if (!x) return 'bad';
+  let best = 99;
+  A.variants(t, lang).forEach(v => { const y = nf(v); if (x === y) best = 0; else best = Math.min(best, lev(x, y)); });
+  if (best === 0) return 'ok';
+  const len = nf(A.variants(t, lang)[0]).length;
+  if (best === 1 && len >= 5) return 'near';
+  if (best === 2 && len >= 14) return 'near';
+  return 'bad';
+};
+
+// ---------- النطق ----------
+const tts = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+let voices = [];
+function loadVoices() { try { voices = tts ? tts.getVoices() : []; } catch (e) { voices = []; } if (A.onVoices) { try { A.onVoices(); } catch (e) {} } }
+if (tts) { loadVoices(); try { tts.addEventListener('voiceschanged', loadVoices); } catch (e) { tts.onvoiceschanged = loadVoices; } }
+// ترتيب الأصوات: الطبيعية (Natural/Neural/Premium/Google) أولًا، والآلية في الآخر
+function voiceScore(v, lang) {
+  const n = (v.name || '').toLowerCase(), l = (v.lang || '').replace('_', '-').toLowerCase();
+  let s = 0;
+  if (/natural|neural|online/.test(n)) s += 50;
+  if (/premium|enhanced|siri/.test(n)) s += 45;
+  if (/google/.test(n)) s += 30;
+  if (/microsoft/.test(n)) s += 15;
+  if (/aria|jenny|guy|davis|sonia|libby|ryan|salma|zariyah|hamed|shakir/.test(n)) s += 30;
+  if (/samantha|ava|allison|karen|moira|tessa|serena|daniel|alex|nicky|laila|maged|tarik|majed|zeina/.test(n)) s += 20;
+  if (v.localService === false) s += 5;
+  if (/compact|espeak|novelty|fred|zarvox|bad news|bubbles|cellos|whisper|boing|bells|pipe organ|trinoids|jester|albert|junior|kathy|ralph|superstar|good news|hysterical|deranged/.test(n)) s -= 100;
+  if (lang === 'ar') { if (l === 'ar-eg') s += 12; else if (l === 'ar-sa') s += 6; }
+  else { if (l === 'en-us') s += 10; else if (l === 'en-gb') s += 6; }
+  return s;
+}
+function voicesFor(lang) { return voices.filter(v => (v.lang || '').toLowerCase().indexOf(lang) === 0); }
+function pickVoice(lang) {
+  const list = voicesFor(lang); if (!list.length) return null;
+  const chosen = lang === 'ar' ? S.set.vAr : S.set.vEn;
+  if (chosen) { const m = list.find(v => v.name === chosen); if (m) return m; }
+  return list.slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang))[0];
+}
+A.voiceList = lang => voicesFor(lang).slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang)).map(v => ({name: v.name, lang: v.lang}));
+A.pickedVoice = lang => { const v = pickVoice(lang); return v ? v.name : ''; };
+A.ttsOK = !!tts;
+A.hasVoice = lang => !!pickVoice(lang);
+A.voicesLoaded = () => voices.length > 0;
+const busy = () => { try { return !!(tts && (tts.speaking || tts.pending)); } catch (e) { return false; } };
+A.stopSpeak = () => { try { if (busy()) tts.cancel(); } catch (e) {} };
+let failT = 0;
+A.ttsLast = '';
+function speakFail(reason) {
+  A.ttsLast = reason;
+  if (Date.now() - failT < 6000) return; failT = Date.now();
+  A.toast(reason === 'not-allowed' ? 'المتصفح منع الصوت هنا. جرّب تفتح الموقع في متصفح تاني.' : 'الصوت ماشتغلش على جهازك. اتأكد إن صوت الجهاز مفتوح وجرّب زر «اختبار الصوت» في صفحة النطق.');
+}
+// لا نستدعي cancel قبل speak مباشرة (بيضيّع الجملة في كروم)، ولو كان فيه كلام شغال ننتظر لحظة بعد الإلغاء
+A.speak = (text, lang, rate) => new Promise(res => {
+  if (!tts) { speakFail('unsupported'); res(false); return; }
+  let done = false, started = false, to = 0, st = 0;
+  const fin = ok => { if (!done) { done = true; clearTimeout(to); clearTimeout(st); res(ok); } };
+  try {
+    const wasBusy = busy();
+    if (wasBusy) tts.cancel();
+    try { tts.resume(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'ar' ? 'ar-EG' : 'en-US';
+    const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = rate || S.set.speed || 0.8; u.pitch = 1;
+    u.onstart = () => { started = true; clearTimeout(st); };
+    u.onend = () => fin(true);
+    u.onerror = ev => { const er = ev && ev.error; if (er !== 'interrupted' && er !== 'canceled') speakFail(er || 'error'); fin(false); };
+    to = setTimeout(() => fin(false), 9000 + text.length * 150);
+    st = setTimeout(() => { if (!started && !done) { speakFail('silent'); fin(false); } }, 3000);
+    const go = () => { try { tts.speak(u); } catch (e) { speakFail('error'); fin(false); } };
+    if (wasBusy) setTimeout(go, 90); else go();
+  } catch (e) { speakFail('error'); fin(false); }
+});
+A.ttsInfo = () => {
+  loadVoices();
+  return {supported: !!tts, voices: voices.length, en: !!pickVoice('en'), ar: !!pickVoice('ar'), last: A.ttsLast};
+};
+A.sayTerm = (t, lang, rate) => A.speak(lang === 'ar' ? A.arSay(t) : t.en, lang, rate);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.spk'); if (!b) return;
+  e.preventDefault();
+  const t = A.byId[b.dataset.id]; if (!t) return;
+  b.classList.add('on');
+  A.sayTerm(t, b.dataset.lang).then(() => b.classList.remove('on'));
+});
+A.spk = (id, lang, label) => '<button class="spk" type="button" data-id="' + id + '" data-lang="' + lang + '" aria-label="' + label +
+  '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
+
+// ---------- بطاقة T-account ----------
+A.tcard = (t, prompt, rev) => {
+  const en = '<div class="tside en" lang="en" dir="ltr"><span class="tt">' + esc(t.en) + '</span>' + A.spk(t.id, 'en', 'نطق بالإنجليزي') + '</div>';
+  const ar = '<div class="tside ar" lang="ar" dir="rtl"><span class="tt">' + esc(t.ar) + '</span>' + A.spk(t.id, 'ar', 'نطق بالعربي') + '</div>';
+  const blank = '<div class="tside blank" role="img" aria-label="الإجابة مخفية"><span>؟</span></div>';
+  const left = prompt === 'en' ? en : (rev ? en : blank);
+  const right = prompt === 'ar' ? ar : (rev ? ar : blank);
+  const foot = rev ? '<div class="tfoot"><p class="def">' + esc(t.def) + '</p><p class="ex"><b>مثال:</b> ' + esc(t.ex) + '</p></div>' : '';
+  return '<div class="tcard"><div class="thead"><span class="acct">ح/</span><span class="cat">' + esc(A.catName(t.cat)) + '</span></div>' +
+    '<div class="tbody">' + left + right + '</div>' + foot + '</div>';
+};
+
+// ---------- واجهة مشتركة ----------
+let toastT = 0;
+A.toast = (msg, big) => {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = msg; el.className = 'show' + (big ? ' big' : '');
+  clearTimeout(toastT); toastT = setTimeout(() => { el.className = ''; }, big ? 3200 : 1600);
+};
+A.scopeChips = () => '<label class="scope">القسم: <select class="scopesel">' +
+  [{id:'all', ar:'كل الأقسام'}].concat(A.CATS).map(c =>
+    '<option value="' + c.id + '"' + (S.set.cat === c.id ? ' selected' : '') + '>' + esc(c.ar) + '</option>').join('') + '</select></label>';
+A.bindScope = (root, cb) => {
+  const s = $('.scopesel', root);
+  if (s) s.addEventListener('change', () => { S.set.cat = s.value; A.save(); cb(); });
+};
+A.bar = pct => '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>';
+A.pillBox = id => {
+  const s = A.status(id);
+  return '<span class="dot ' + s + '" title="' + ({new:'جديد', learning:'قيد التعلم', mastered:'متقن'})[s] + '"></span>';
+};
+
+A.renderTop = () => {
+  const el = $('#topstats'); if (!el) return;
+  el.innerHTML =
+    '<span class="stat flame" title="أيام متتالية"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/></svg><b>' + A.streakNow() + '</b></span>' +
+    '<span class="stat pts" title="المستوى: ' + esc(A.levelName(A.level(S.xp))) + '">' + S.xp + ' نقطة</span>' +
+    '<button type="button" id="sndBtn" class="icon' + (S.set.auto ? ' on' : '') + '" aria-pressed="' + (S.set.auto ? 'true' : 'false') + '" aria-label="النطق التلقائي">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (S.set.auto ? '<path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg></button>';
+  const b = $('#sndBtn');
+  if (b) b.addEventListener('click', () => { S.set.auto = !S.set.auto; if (!S.set.auto) A.stopSpeak(); A.save(); A.renderTop(); A.toast(S.set.auto ? 'النطق التلقائي شغال' : 'النطق التلقائي موقوف'); });
+};
+
+// ---------- التنقل ----------
+const routes = {};
+A.route = (name, fn) => { routes[name] = fn; };
+A.cleanup = null;
+function render() {
+  const raw = (location.hash || '#home').slice(1);
+  const name = routes[raw] ? raw : 'home';
+  if (A.cleanup) { try { A.cleanup(); } catch (e) {} A.cleanup = null; }
+  A.stopSpeak();
+  const v = $('#view'); v.innerHTML = '';
+  routes[name](v);
+  if (A.navSync) A.navSync(name);
+  if (A.navBadge) A.navBadge();
+  window.scrollTo(0, 0);
+}
+A.rerender = render;
+window.addEventListener('hashchange', render);
+A.start = () => {
+  A.renderTop();
+  // الضغط على التبويب الحالي يعيد فتحه من البداية
+  $$('#tabs a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === (location.hash || '#home')) render(); }));
+  render();
+};
+})();
+
+</script>
+<script>
+// شريط التنقل السفلي بشكل iOS 26 الزجاجي: كبسولة عايمة + عدسة زجاجية بتكبّر اللي تحتها وتتحرك مع الصباع
+(function () {
+'use strict';
+const A = window.App, $ = A.$, $$ = A.$$;
+const nav = $('#tabs'); if (!nav) return;
+const lens = $('.lens', nav);
+const tabs = $$('a', nav);
+let cur = 'home', drag = false, hot = null, first = true, suppressUntil = 0, lt = 0;
+let vel = 0, lastX = 0, lastT = 0, pressUntil = 0, raf = 0;
+const set = (k, v) => nav.style.setProperty(k, v);
+const tabW = () => tabs[0].getBoundingClientRect().width;
+const lensW = () => Math.round(Math.min(Math.max(tabW() * 1.2, 90), tabW() * 1.7));
+const lensH = () => nav.offsetHeight + 10;
+const centerOf = t => { const r = t.getBoundingClientRect(); return r.left + r.width / 2; };
+const xFor = cx => { const nr = nav.getBoundingClientRect(); return cx - nr.left - nav.clientLeft - lensW() / 2; };
+const tabOf = name => tabs.find(a => a.dataset.n === name) || tabs[0];
+// الحجم وقت السكون: كبسولة بعرض التبويب تقريبًا وبطول الشريط تقريبًا
+const rest = () => { set('--lsx', Math.min(1, tabW() * 1.1 / lensW()).toFixed(3)); set('--lsy', (58 / lensH()).toFixed(3)); };
+
+// العدسة الحقيقية (تكبير + انكسار عند الحافة + تفريق ألوان) بفلتر SVG: بتشتغل على كروم وأندرويد. غير كده تكبير بسيط بس.
+const UA = navigator.userAgent;
+const LG = /Chrome\/|Chromium\/|Edg\//.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
+function buildMap() {
+  if (!LG) return;
+  const img = document.getElementById('lgmap'); if (!img) return;
+  const W = lensW(), H = lensH(); if (!W || !H) return;
+  const k = 2, cw = W * k, ch = H * k, maxD = 40 * k;
+  const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+  const g = cv.getContext('2d'); if (!g) return;
+  const im = g.createImageData(cw, ch), d = im.data;
+  const R = ch / 2, L = Math.max(0, (cw - ch) / 2), cx = cw / 2, cy = ch / 2;
+  const mag = 0.34, push = 13 * k, bez = 12 * k;
+  for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+    let dx = -(x - cx) * mag, dy = -(y - cy) * mag;
+    const px = Math.max(-L, Math.min(L, x - cx)), ox = x - cx - px, oy = y - cy;
+    const dist = Math.hypot(ox, oy) || 1e-6, sdf = R - dist;
+    if (sdf < bez) { const t = 1 - Math.max(sdf, 0) / bez, f = t * t * push; dx -= ox / dist * f; dy -= oy / dist * f; }
+    const i = (y * cw + x) * 4;
+    d[i] = Math.round(128 + 127 * Math.max(-1, Math.min(1, dx / maxD)));
+    d[i + 1] = Math.round(128 + 127 * Math.max(-1, Math.min(1, dy / maxD)));
+    d[i + 2] = 128; d[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  const url = cv.toDataURL('image/png');
+  img.setAttribute('href', url); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url);
+  img.setAttribute('width', W); img.setAttribute('height', H);
+  const S = 2 * maxD / k;
+  [['lgr', 1], ['lgg', .92], ['lgb', .85]].forEach(c => { const e = document.getElementById(c[0]); if (e) e.setAttribute('scale', (S * c[1]).toFixed(1)); });
+  nav.classList.add('lg-on');
+}
+function layout() { lens.style.width = lensW() + 'px'; buildMap(); rest(); }
+
+function place(cx, animate) {
+  lens.style.width = lensW() + 'px';
+  if (!animate) nav.classList.add('still');
+  set('--lx', xFor(cx) + 'px');
+  if (!animate) { void nav.offsetWidth; nav.classList.remove('still'); }
+}
+// بعد النقل: العدسة تفضل زجاجية لحظة وهي بتستقر، وبعدين ترجع كبسولة رمادية
+function settle() {
+  nav.classList.add('moving'); set('--lsx', 1.06); set('--lsy', 1);
+  clearTimeout(lt);
+  lt = setTimeout(() => { if (!drag) { nav.classList.remove('moving'); rest(); } }, 460);
+}
+
+// يستدعيه التنقل عند كل تغيير صفحة
+A.navSync = name => {
+  const t = tabOf(name), changed = t.dataset.n !== cur;
+  cur = t.dataset.n;
+  tabs.forEach(a => { if (a === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const animate = !first; first = false;
+  place(centerOf(t), animate);
+  if (changed && animate && !drag) settle();
+};
+
+// عدّاد المراجعات المستحقة على تبويب التسميع
+A.navBadge = () => {
+  const b = $('.bdg', nav); if (!b) return;
+  const n = A.dueTerms(A.scopeTerms()).length;
+  b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n;
+};
+const baseTop = A.renderTop;
+A.renderTop = function () { baseTop(); A.navBadge(); };
+
+// السحب: العدسة بتتمطّط حسب سرعة الصباع (حوالي 1.2 لحد 1.6 ضعف التبويب) وبترجع تتقلص لما يقف
+function nearest(x) {
+  let best = tabs[0], bd = Infinity;
+  tabs.forEach(t => { const d = Math.abs(centerOf(t) - x); if (d < bd) { bd = d; best = t; } });
+  return best;
+}
+function stretchNow() {
+  const s = Math.min(vel / 1.6, 1);
+  set('--lsx', (1 + s * .38).toFixed(3)); set('--lsy', (1 - s * .06).toFixed(3));
+}
+function tick() {
+  if (!drag) { raf = 0; return; }
+  const now = performance.now();
+  if (now > pressUntil) { if (now - lastT > 40) vel *= .86; stretchNow(); }
+  raf = requestAnimationFrame(tick);
+}
+function follow(e) {
+  const nr = nav.getBoundingClientRect(), w = lensW(), OV = 6, now = performance.now();
+  const x = Math.min(Math.max(e.clientX, nr.left + w / 2 - OV), nr.right - w / 2 + OV);
+  if (lastT) { const v = Math.abs(e.clientX - lastX) / Math.max(now - lastT, 1); vel = vel * .55 + v * .45; }
+  lastX = e.clientX; lastT = now;
+  lens.style.width = w + 'px'; set('--lx', xFor(x) + 'px');
+  const t = nearest(e.clientX);
+  if (t !== hot) { if (hot) hot.classList.remove('hot'); hot = t; t.classList.add('hot'); }
+}
+nav.addEventListener('dragstart', e => e.preventDefault());
+nav.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+  clearTimeout(lt); drag = true; vel = 0; lastT = 0; lastX = e.clientX;
+  nav.classList.remove('moving'); nav.classList.add('pressed');
+  follow(e);
+  set('--lsx', 1.28); set('--lsy', 1.05); pressUntil = performance.now() + 170;   // أول لمسة: العدسة تكبر بسرعة وبعدين تستقر
+  if (!raf) raf = requestAnimationFrame(tick);
+});
+nav.addEventListener('pointermove', e => { if (drag) follow(e); });
+function end(e, cancel) {
+  if (!drag) return;
+  drag = false; nav.classList.remove('pressed');
+  const t = hot; if (hot) { hot.classList.remove('hot'); hot = null; }
+  const nr = nav.getBoundingClientRect();
+  const far = Math.abs(e.clientY - (nr.top + nr.height / 2)) > 110;
+  suppressUntil = Date.now() + 500;
+  settle();
+  if (cancel || far || !t) { place(centerOf(tabOf(cur)), true); return; }
+  const href = t.getAttribute('href');
+  if (href === (location.hash || '#home')) { place(centerOf(t), true); A.rerender(); }
+  else location.hash = href.slice(1);
+}
+nav.addEventListener('pointerup', e => end(e, false));
+nav.addEventListener('pointercancel', e => end(e, true));
+// النقرة اللي جاية من الإصبع اتعالجت فوق، فنمنع تكرارها. الضغط بلوحة المفاتيح يشتغل عادي.
+nav.addEventListener('click', e => { if (Date.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+layout();
+window.addEventListener('resize', () => { layout(); place(centerOf(tabOf(cur)), false); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); place(centerOf(tabOf(cur)), false); });
+})();
+
+</script>
+<script>
+// الصفحة الرئيسية (مبسطة): زر واحد كبير + طرق المذاكرة
+(function () {
+'use strict';
+const A = window.App, S = A.S;
+
+A.route('home', root => {
+  const scope = A.scopeTerms();
+  const c = A.counts(scope), all = A.counts(A.T);
+  const hasWork = A.buildQueue(scope).length > 0;
+  const goal = S.goal, n = Math.min(A.dailyN(), goal);
+  const learned = A.T.length - all.new;
+
+  const modes = [
+    ['cards', 'A⇄ع', 'تسميع', 'بطاقات: شوف المصطلح واتذكر معناه'],
+    ['write', 'Abc', 'كتابة', 'اكتب المصطلح بإيدك'],
+    ['quiz', 'ABCD', 'اختبار', 'أسئلة اختيار من متعدد'],
+    ['speak', '♪', 'نطق', 'اسمع المصطلحات بالإنجليزي والعربي'],
+    ['concepts', 'Dr/Cr', 'فهم', 'مدين ولا دائن؟ وقيود اليومية']
+  ];
+
+  root.innerHTML =
+    '<section class="card hero"><div class="hero-t">' +
+      '<h2>ابدأ من هنا</h2>' +
+      '<p>' + (hasWork
+        ? (c.due ? c.due + ' مراجعة مستحقة' : 'جلسة جديدة جاهزة') + (c.new ? ' + ' + Math.min(8, c.new) + ' مصطلح جديد' : '')
+        : 'خلصت المطلوب النهاردة. تقدر تتدرب تدريب إضافي.') + '</p>' +
+      '<a class="btn primary big" href="#cards" data-start="' + (hasWork ? 'review' : 'practice') + '">' + (hasWork ? 'ابدأ جلسة اليوم' : 'تدريب إضافي') + '</a>' +
+      '<div class="goal"><span>هدف النهاردة: ' + n + ' من ' + goal + '</span>' + A.bar(Math.round(n / goal * 100)) + '</div>' +
+    '</div></section>' +
+    '<div class="homebar">' + A.scopeChips() + '<span class="count">اتعلمت ' + learned + ' من ' + A.T.length + ' · متقن ' + all.mastered + '</span></div>' +
+    '<h2 class="sec">أو اختار طريقة:</h2>' +
+    '<ul class="modes">' + modes.map(m =>
+      '<li><a class="mode" href="#' + m[0] + '"><span class="stamp" aria-hidden="true">' + m[1] + '</span><span class="mt"><b>' + m[2] + '</b><span>' + m[3] + '</span></span></a></li>').join('') + '</ul>' +
+    '<div class="reset"><button type="button" class="link" id="rst">مسح التقدم والبدء من جديد</button></div>';
+
+  A.bindScope(root, () => A.rerender());
+  root.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', () => { A.next = {mode: a.dataset.start}; }));
+  const rst = root.querySelector('#rst');
+  rst.addEventListener('click', () => {
+    if (!rst.dataset.sure) { rst.dataset.sure = '1'; rst.textContent = 'اضغط تاني للتأكيد: هتتمسح كل النقاط والتقدم'; rst.classList.add('warn'); return; }
+    A.reset(); A.save(); A.renderTop(); A.toast('اتمسح التقدم'); A.rerender();
+  });
+});
+})();
+
+</script>
+<script>
+// وضع التسميع (مبسط): اكشف الإجابة ← عرفتها أو لسه
+(function () {
+'use strict';
+const A = window.App, S = A.S, esc = A.esc;
+const DIRS = [['en2ar', 'إنجليزي ← عربي'], ['ar2en', 'عربي ← إنجليزي'], ['mix', 'مختلط']];
+
+A.route('cards', root => {
+  const next = A.next || {}; A.next = null;
+  const scope = A.scopeTerms();
+  let queue;
+  if (next.mode === 'missed' && next.ids) queue = next.ids.map(id => A.byId[id]).filter(Boolean);
+  else if (next.mode === 'practice') queue = A.weakFirst(scope, 15);
+  else queue = A.buildQueue(scope);
+
+  if (!queue.length) {
+    root.innerHTML = '<section class="card center"><h2>مفيش حاجة مستحقة دلوقتي</h2><p>خلصت مراجعات القسم ده. تقدر تتدرب على الأضعف عندك أو تختار قسم تاني.</p>' +
+      A.scopeChips() + '<div class="row"><button class="btn primary" id="prac" type="button">تدريب إضافي</button><a class="btn" href="#home">الرئيسية</a></div></section>';
+    A.bindScope(root, () => { A.next = {mode: 'review'}; A.rerender(); });
+    root.querySelector('#prac').addEventListener('click', () => { A.next = {mode: 'practice'}; A.rerender(); });
+    return;
+  }
+
+  const total = queue.length;
+  let done = 0, cur = null, phase = 'front', pdir = 'en', xpGain = 0;
+  const g = {good: 0, again: 0}, forgot = [];
+
+  function show() {
+    if (!queue.length) return finish();
+    cur = queue[0]; phase = 'front';
+    pdir = S.set.dir === 'mix' ? (A.rnd(2) ? 'en' : 'ar') : (S.set.dir === 'ar2en' ? 'ar' : 'en');
+    draw();
+    if (S.set.auto && pdir === 'en') A.sayTerm(cur, 'en');
+  }
+
+  function draw() {
+    const dirName = (DIRS.find(d => d[0] === S.set.dir) || DIRS[0])[1];
+    const act = phase === 'front'
+      ? '<div class="row"><button class="btn primary big" id="rv" type="button">اكشف الإجابة</button></div>'
+      : '<p class="hint">عرفتها ولا لسه؟ الموقع هيرجّعها لك في الوقت المناسب.</p><div class="row two">' +
+        '<button class="btn grade bad" data-grade="again" type="button"><kbd>1</kbd>لسه<small>بعد ' + A.fmtIn(A.nextIn(cur.id, 'again')) + '</small></button>' +
+        '<button class="btn grade good" data-grade="good" type="button"><kbd>2</kbd>عرفتها<small>بعد ' + A.fmtIn(A.nextIn(cur.id, 'good')) + '</small></button></div>';
+    root.innerHTML = '<div class="mhead"><a class="back" href="#home">← الرئيسية</a><span class="count">' + done + ' / ' + total + '</span></div>' + A.bar(Math.round(done / total * 100)) +
+      '<div class="dirline"><button type="button" class="link" id="dir">الاتجاه: ' + dirName + ' (غيّر)</button></div>' +
+      '<div class="stage">' + A.tcard(cur, pdir, phase === 'back') + '</div>' + act;
+    root.querySelector('#dir').addEventListener('click', () => {
+      const i = DIRS.findIndex(d => d[0] === S.set.dir); S.set.dir = DIRS[(i + 1) % DIRS.length][0]; A.save(); show();
+    });
+    const rv = root.querySelector('#rv'); if (rv) { rv.addEventListener('click', reveal); rv.focus({preventScroll: true}); }
+    root.querySelectorAll('[data-grade]').forEach(b => b.addEventListener('click', () => answer(b.dataset.grade)));
+  }
+
+  function reveal() {
+    phase = 'back'; draw();
+    if (S.set.auto && pdir === 'ar') A.sayTerm(cur, 'en');
+  }
+
+  function answer(q) {
+    A.grade(cur.id, q);
+    const xp = q === 'good' ? 10 : 2;
+    xpGain += xp; A.addXp(xp); g[q]++;
+    const c = queue.shift();
+    if (q === 'again') { queue.splice(Math.min(3, queue.length), 0, c); if (forgot.indexOf(c) < 0) forgot.push(c); }
+    else done++;
+    show();
+  }
+
+  function finish() {
+    const bonus = total >= 5 ? 20 : 0;
+    if (bonus) { xpGain += bonus; A.addXp(bonus); }
+    A.save();
+    root.innerHTML = '<section class="card center done"><h2>خلصت الجلسة</h2>' +
+      '<ul class="stats"><li><b>' + total + '</b><span>مصطلح</span></li><li><b>' + g.good + '</b><span>عرفتها</span></li><li><b>' + g.again + '</b><span>«لسه» (مرة أو أكتر)</span></li></ul>' +
+      '<p class="gain">+' + xpGain + ' نقطة</p>' +
+      (forgot.length ? '<p class="hint">اللي لسه محتاج مراجعة:</p><ul class="forgot">' + forgot.map(t => '<li><span lang="en" dir="ltr">' + esc(t.en) + '</span> — ' + esc(t.ar) + '</li>').join('') + '</ul>' : '<p class="hint">عرفت كل المصطلحات. ممتاز.</p>') +
+      '<div class="row"><button class="btn primary" id="again" type="button">جلسة تانية</button><a class="btn" href="#quiz">اختبرني</a><a class="btn" href="#home">الرئيسية</a></div></section>';
+    root.querySelector('#again').addEventListener('click', () => { A.next = {mode: 'review'}; A.rerender(); });
+  }
+
+  function onKey(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || !cur) return;
+    if (phase === 'front') { if (e.key === ' ' || e.key === 'Enter' || e.key === '1') { e.preventDefault(); reveal(); } return; }
+    if (e.key === '1') answer('again'); else if (e.key === '2') answer('good');
+  }
+  document.addEventListener('keydown', onKey);
+  A.cleanup = () => document.removeEventListener('keydown', onKey);
+  show();
+});
+})();
+
+</script>
+<script>
+// وضع الكتابة
+(function () {
+'use strict';
+const A = window.App, S = A.S, esc = A.esc;
+const MODES = [['ar2en', 'عربي ← إنجليزي'], ['en2ar', 'إنجليزي ← عربي'], ['def2en', 'تعريف ← مصطلح'], ['listen', 'اسمع واكتب']];
+
+A.route('write', root => {
+  if (!S.set.wmode) S.set.wmode = 'ar2en';
+  const scope = A.scopeTerms();
+  const N = Math.min(10, scope.length);
+  const queue = A.weakFirst(scope, N);
+  let i = 0, cur = null, hints = 0, phase = 'ask', xpGain = 0, right = 0;
+  const missed = [];
+
+  const answerLang = () => S.set.wmode === 'en2ar' ? 'ar' : 'en';
+  const modeChips = () => '<div class="chips" role="group" aria-label="طريقة الكتابة">' + MODES.map(m =>
+    '<button type="button" class="chip' + (S.set.wmode === m[0] ? ' on' : '') + '" data-m="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>';
+
+  function head() {
+    return '<div class="mhead"><a class="back" href="#home">← الرئيسية</a><span class="count">' + i + ' / ' + N + '</span></div>' + A.bar(Math.round(i / N * 100));
+  }
+
+  function promptHtml() {
+    const m = S.set.wmode;
+    if (m === 'ar2en') return '<p class="plabel">اكتب بالإنجليزي</p><p class="pbig" lang="ar" dir="rtl">' + esc(cur.ar) + '</p>';
+    if (m === 'en2ar') return '<p class="plabel">اكتب بالعربي</p><p class="pbig" lang="en" dir="ltr">' + esc(cur.en) + ' ' + A.spk(cur.id, 'en', 'نطق') + '</p>';
+    if (m === 'def2en') return '<p class="plabel">التعريف ده لأنهي مصطلح؟ اكتبه بالإنجليزي</p><p class="pdef">' + esc(cur.def) + '</p>';
+    if (!A.ttsOK) return '<p class="plabel">النطق مش متاح على جهازك أو متصفحك</p><p class="pdef">جرّب طريقة تانية من الأزرار اللي فوق.</p>';
+    return '<p class="plabel">اسمع واكتب اللي سمعته بالإنجليزي</p><p class="pbig"><button type="button" class="btn big" id="play">إسمع</button> <button type="button" class="btn" id="slow">أبطأ</button></p>';
+  }
+
+  function pattern() {
+    const word = answerLang() === 'ar' ? cur.ar : cur.en;
+    let shown = 0;
+    return Array.from(word).map(ch => {
+      if (/\s/.test(ch)) return '   ';
+      if (shown < hints) { shown++; return ch; }
+      return '_';
+    }).join(' ');
+  }
+
+  function show() {
+    if (i >= N) return finish();
+    cur = queue[i]; hints = 0; phase = 'ask';
+    const lang = answerLang();
+    root.innerHTML = head() + modeChips() +
+      '<section class="card ask">' + promptHtml() +
+        '<div class="hintline" id="hl" aria-live="polite"></div>' +
+        '<form id="f" autocomplete="off"><label class="sr" for="ans">إجابتك</label>' +
+        '<input id="ans" name="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ' + (lang === 'ar' ? 'dir="rtl" lang="ar"' : 'dir="ltr" lang="en"') + ' placeholder="' + (lang === 'ar' ? 'اكتب بالعربي' : 'type in English') + '" />' +
+        '<div class="row"><button class="btn primary" type="submit">تحقق</button><button class="btn" type="button" id="hint">تلميح</button><button class="btn" type="button" id="skip">مش عارف</button></div></form>' +
+      '</section><div id="fb"></div>';
+    root.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { S.set.wmode = b.dataset.m; A.save(); A.rerender(); }));
+    root.querySelector('#f').addEventListener('submit', e => { e.preventDefault(); check(false); });
+    root.querySelector('#hint').addEventListener('click', () => {
+      const w = answerLang() === 'ar' ? cur.ar : cur.en;
+      if (hints < Math.ceil(w.replace(/\s/g, '').length / 2)) hints++;
+      const hl = root.querySelector('#hl'); hl.setAttribute('dir', 'ltr'); hl.textContent = pattern();
+      root.querySelector('#ans').focus();
+    });
+    root.querySelector('#skip').addEventListener('click', () => check(true));
+    const play = root.querySelector('#play');
+    if (play) {
+      play.addEventListener('click', () => A.sayTerm(cur, 'en'));
+      root.querySelector('#slow').addEventListener('click', () => A.sayTerm(cur, 'en', 0.55));
+      setTimeout(() => A.sayTerm(cur, 'en'), 150);
+    }
+    const inp = root.querySelector('#ans'); if (inp) inp.focus({preventScroll: true});
+  }
+
+  function check(skip) {
+    if (phase !== 'ask') return;
+    const lang = answerLang();
+    const val = root.querySelector('#ans').value;
+    const res = skip ? 'bad' : A.check(val, cur, lang);
+    if (!skip && !val.trim()) { A.toast('اكتب إجابتك الأول أو اضغط «مش عارف»'); return; }
+    phase = 'fb';
+    const q = res === 'ok' ? (hints ? 'hard' : 'good') : res === 'near' ? 'hard' : 'again';
+    A.grade(cur.id, q);
+    const xp = res === 'ok' ? (hints ? 6 : 12) : res === 'near' ? 6 : 1;
+    xpGain += xp; A.addXp(xp);
+    if (res === 'bad') missed.push(cur); else right++;
+    const ans = lang === 'ar' ? cur.ar : cur.en;
+    const msg = res === 'ok' ? 'صح!' : res === 'near' ? 'قريب جدًا، راجع التهجئة' : (skip ? 'ولا يهمك، دي الإجابة' : 'مش دقيق');
+    root.querySelector('#f').querySelectorAll('input,button').forEach(el => { el.disabled = true; });
+    root.querySelector('#fb').innerHTML = '<section class="card fb ' + res + '" aria-live="polite"><p class="verdict">' + msg + ' <span class="gain">+' + xp + '</span></p>' +
+      '<p class="correct" lang="' + lang + '" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">' + esc(ans) + ' ' + A.spk(cur.id, lang, 'نطق') + '</p>' +
+      (res !== 'ok' && val.trim() ? '<p class="yours">كتبت: <span dir="auto">' + esc(val) + '</span></p>' : '') +
+      '<p class="def">' + esc(cur.def) + '</p><p class="ex"><b>مثال:</b> ' + esc(cur.ex) + '</p>' +
+      '<div class="row"><button class="btn primary" id="nx" type="button">' + (i + 1 >= N ? 'شوف النتيجة' : 'التالي') + '</button></div></section>';
+    const nx = root.querySelector('#nx');
+    nx.addEventListener('click', () => { i++; show(); });
+    nx.focus();
+    if (S.set.auto && res === 'ok' && lang === 'en') A.sayTerm(cur, 'en');
+  }
+
+  function finish() {
+    const bonus = 20; xpGain += bonus; A.addXp(bonus); A.save();
+    root.innerHTML = '<section class="card center done"><h2>خلصت الجولة</h2>' +
+      '<ul class="stats"><li><b>' + right + ' / ' + N + '</b><span>إجابات صحيحة</span></li><li><b>+' + xpGain + '</b><span>نقطة</span></li></ul>' +
+      (missed.length ? '<p class="hint">اللي محتاج مراجعة:</p><ul class="forgot">' + missed.map(t => '<li><span lang="en" dir="ltr">' + esc(t.en) + '</span> — ' + esc(t.ar) + '</li>').join('') + '</ul>' : '<p class="hint">كل الإجابات صح. ممتاز.</p>') +
+      '<div class="row"><button class="btn primary" id="more" type="button">جولة تانية</button>' +
+      (missed.length ? '<button class="btn" id="rev" type="button">راجع الأخطاء بالتسميع</button>' : '') +
+      '<a class="btn" href="#home">الرئيسية</a></div></section>';
+    root.querySelector('#more').addEventListener('click', () => A.rerender());
+    const rev = root.querySelector('#rev');
+    if (rev) rev.addEventListener('click', () => { A.next = {mode: 'missed', ids: missed.map(t => t.id)}; location.hash = 'cards'; });
+  }
+
+  show();
+});
+})();
+
+</script>
+<script>
+// وضع الاختبار: جولات أو تحدي 60 ثانية
+(function () {
+'use strict';
+const A = window.App, S = A.S, esc = A.esc;
+const BLITZ_SECS = 60, PENALTY = 5;
+
+function makeQ(t, bank) {
+  const types = ['en2ar', 'ar2en', 'def2term'];
+  if (t.ex) types.push('ex2term');
+  const type = types[A.rnd(types.length)];
+  const nA = A.normAr(t.ar), nE = A.normEn(t.en);
+  const ok = o => o.id !== t.id && A.normAr(o.ar) !== nA && A.normEn(o.en) !== nE;
+  const same = A.shuffle(bank.filter(o => ok(o) && o.cat === t.cat));
+  const other = A.shuffle(bank.filter(o => ok(o) && o.cat !== t.cat));
+  const dis = [];
+  same.concat(other).forEach(o => { if (dis.length < 3 && dis.every(d => A.normAr(d.ar) !== A.normAr(o.ar))) dis.push(o); });
+  return {t: t, type: type, opts: A.shuffle([t].concat(dis))};
+}
+const optLabel = (o, type) => type === 'en2ar' ? '<span class="oa" lang="ar">' + esc(o.ar) + '</span>'
+  : type === 'ar2en' ? '<span class="oe" lang="en" dir="ltr">' + esc(o.en) + '</span>'
+  : '<span class="oa" lang="ar">' + esc(o.ar) + '</span><span class="oe" lang="en" dir="ltr">' + esc(o.en) + '</span>';
+function promptOf(q) {
+  const t = q.t;
+  if (q.type === 'en2ar') return '<p class="plabel">إيه معنى المصطلح ده بالعربي؟</p><p class="pbig" lang="en" dir="ltr">' + esc(t.en) + ' ' + A.spk(t.id, 'en', 'نطق') + '</p>';
+  if (q.type === 'ar2en') return '<p class="plabel">إيه المصطلح بالإنجليزي؟</p><p class="pbig" lang="ar" dir="rtl">' + esc(t.ar) + '</p>';
+  if (q.type === 'def2term') return '<p class="plabel">التعريف ده لأنهي مصطلح؟</p><p class="pdef">' + esc(t.def) + '</p>';
+  return '<p class="plabel">المثال ده بيمثل أنهي مصطلح؟</p><p class="pdef">' + esc(t.ex) + '</p>';
+}
+
+A.route('quiz', root => {
+  const scope = A.scopeTerms();
+  const bank = A.T;
+  let timers = [], iv = 0;
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+  function onKey(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const btns = root.querySelectorAll('.opt');
+    const k = ({'1': 0, '2': 1, '3': 2, '4': 3})[e.key];
+    if (k != null && btns[k] && !btns[k].disabled) btns[k].click();
+    else if ((e.key === 'Enter' || e.key === ' ') && root.querySelector('#nx') && document.activeElement && document.activeElement.id !== 'nx') { e.preventDefault(); root.querySelector('#nx').click(); }
+  }
+  document.addEventListener('keydown', onKey);
+  A.cleanup = () => { document.removeEventListener('keydown', onKey); clearInterval(iv); timers.forEach(clearTimeout); };
+
+  function setup() {
+    const needed = scope.length >= 4;
+    root.innerHTML = '<div class="mhead"><a class="back" href="#home">← الرئيسية</a></div>' +
+      '<section class="card center"><h2>اختبار سريع</h2><p>اختار نوع الجولة. الإجابات الصح ورا بعض بتضاعف نقاطك.</p>' + A.scopeChips() +
+      (needed ? '<div class="row"><button class="btn primary" data-go="10" type="button">10 أسئلة</button><button class="btn" data-go="20" type="button">20 سؤال</button><button class="btn hot" data-go="blitz" type="button">تحدي 60 ثانية</button></div>' : '<p class="hint">القسم ده صغير على الاختبار. اختار «كل الأقسام».</p>') +
+      '<p class="hint">أفضل نتيجة جولات: ' + (S.best.quiz ? S.best.quiz + '%' : '—') + ' · أفضل تحدي: ' + (S.best.blitz ? S.best.blitz + ' إجابة' : '—') + '</p></section>';
+    A.bindScope(root, () => A.rerender());
+    root.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => run(b.dataset.go)));
+  }
+
+  function run(mode) {
+    const blitz = mode === 'blitz';
+    const N = blitz ? Infinity : Math.min(+mode, scope.length);
+    let pool = A.weakFirst(scope, scope.length), pi = 0;
+    let n = 0, correct = 0, combo = 0, best = 0, xp = 0, left = BLITZ_SECS, q = null, locked = false, pen = 0;
+    const missed = [];
+    const nextTerm = () => { if (pi >= pool.length) { pool = A.shuffle(scope); pi = 0; } return pool[pi++]; };
+
+    function timerHtml() { return blitz ? '<span class="timer" id="tm">' + Math.max(0, Math.ceil(left)) + ' ث</span>' : '<span class="count">' + n + ' / ' + N + '</span>'; }
+    function mult() { return Math.min(3, 1 + Math.floor(combo / 3) * 0.5); }
+
+    function ask() {
+      if (!blitz && n >= N) return finish();
+      q = makeQ(nextTerm(), bank); locked = false;
+      root.innerHTML = '<div class="mhead"><a class="back" href="#home">← خروج</a>' + timerHtml() + '</div>' +
+        (blitz ? A.bar(Math.round(left / BLITZ_SECS * 100)) : A.bar(Math.round(n / N * 100))) +
+        '<div class="combo" id="cb" aria-live="polite">' + comboText() + '</div>' +
+        '<section class="card ask">' + promptOf(q) + '<div class="opts">' + q.opts.map((o, i) =>
+          '<button type="button" class="opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd>' + optLabel(o, q.type) + '</button>').join('') + '</div></section><div id="fb"></div>';
+      root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pick(+b.dataset.i)));
+      if (S.set.auto && q.type === 'en2ar') A.sayTerm(q.t, 'en');
+    }
+    function comboText() { return combo >= 3 ? 'سلسلة ' + combo + ' · نقاطك ×' + mult() : (combo ? 'سلسلة ' + combo : ''); }
+
+    function pick(i) {
+      if (locked) return; locked = true;
+      const chosen = q.opts[i], ok = chosen.id === q.t.id;
+      n++;
+      root.querySelectorAll('.opt').forEach((b, k) => {
+        b.disabled = true;
+        if (q.opts[k].id === q.t.id) b.classList.add('right');
+        else if (k === i) b.classList.add('wrong');
+      });
+      if (ok) {
+        correct++; combo++; best = Math.max(best, combo);
+        const gain = Math.round(10 * mult()); xp += gain; A.addXp(gain);
+        if (!blitz) A.grade(q.t.id, 'good');
+        root.querySelector('#cb').textContent = comboText();
+        root.querySelector('#fb').innerHTML = '<p class="okline" aria-live="polite">صح! +' + gain + '</p>';
+        later(ask, blitz ? 450 : 900);
+      } else {
+        combo = 0; missed.push(q.t);
+        if (!blitz) A.grade(q.t.id, 'again'); else { pen += PENALTY; left = Math.max(0, left - PENALTY); }
+        xp += 1; A.addXp(1);
+        root.querySelector('#cb').textContent = blitz ? '−' + PENALTY + ' ثواني' : '';
+        root.querySelector('#fb').innerHTML = '<section class="card fb bad" aria-live="polite"><p class="verdict">الإجابة الصح:</p><p class="correct"><span lang="en" dir="ltr">' + esc(q.t.en) + '</span> — <span lang="ar">' + esc(q.t.ar) + '</span></p>' +
+          '<p class="def">' + esc(q.t.def) + '</p>' + (blitz ? '' : '<div class="row"><button class="btn primary" id="nx" type="button">التالي</button></div>') + '</section>';
+        if (blitz) later(ask, 1100); else { const nx = root.querySelector('#nx'); nx.addEventListener('click', ask); nx.focus(); }
+      }
+    }
+
+    function finish() {
+      clearInterval(iv); timers.forEach(clearTimeout); timers = [];
+      const acc = n ? Math.round(correct / n * 100) : 0;
+      let record = false;
+      if (blitz) { if (correct > S.best.blitz) { S.best.blitz = correct; record = true; } }
+      else if (n >= 10 && acc > S.best.quiz) { S.best.quiz = acc; record = true; }
+      const bonus = blitz ? 10 : 20; xp += bonus; A.addXp(bonus); A.save();
+      const uniq = missed.filter((t, k) => missed.indexOf(t) === k);
+      root.innerHTML = '<section class="card center done"><h2>' + (blitz ? 'انتهى الوقت' : 'خلصت الاختبار') + '</h2>' +
+        '<ul class="stats"><li><b>' + correct + (blitz ? '' : ' / ' + n) + '</b><span>إجابات صحيحة</span></li><li><b>' + acc + '%</b><span>الدقة</span></li><li><b>' + best + '</b><span>أطول سلسلة</span></li><li><b>+' + xp + '</b><span>نقطة</span></li></ul>' +
+        (record ? '<p class="gain">رقم قياسي جديد!</p>' : '') +
+        (uniq.length ? '<p class="hint">غلطت في:</p><ul class="forgot">' + uniq.map(t => '<li><span lang="en" dir="ltr">' + esc(t.en) + '</span> — ' + esc(t.ar) + '</li>').join('') + '</ul>' : '<p class="hint">ولا غلطة. ممتاز.</p>') +
+        '<div class="row"><button class="btn primary" id="more" type="button">جولة جديدة</button>' + (uniq.length ? '<button class="btn" id="rev" type="button">راجع الأخطاء بالتسميع</button>' : '') + '<a class="btn" href="#home">الرئيسية</a></div></section>';
+      root.querySelector('#more').addEventListener('click', () => A.rerender());
+      const rev = root.querySelector('#rev');
+      if (rev) rev.addEventListener('click', () => { A.next = {mode: 'missed', ids: uniq.map(t => t.id)}; location.hash = 'cards'; });
+    }
+
+    if (blitz) {
+      const t0 = Date.now();
+      iv = setInterval(() => {
+        const el = Date.now() - t0; left = BLITZ_SECS - el / 1000 - pen;
+        const tm = root.querySelector('#tm'); if (tm) tm.textContent = Math.max(0, Math.ceil(left)) + ' ث';
+        const bar = root.querySelector('.bar i'); if (bar) bar.style.width = Math.max(0, left / BLITZ_SECS * 100) + '%';
+        if (left <= 0) { clearInterval(iv); finish(); }
+      }, 250);
+    }
+    ask();
+  }
+  setup();
+});
+})();
+
+</script>
+<script>
+// وضع النطق: قاموس قابل للبحث ومشغّل للقائمة
+(function () {
+'use strict';
+const A = window.App, S = A.S, esc = A.esc;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+A.route('speak', root => {
+  let q = '', token = 0, playing = false;
+
+  const filtered = () => {
+    const nq = A.normEn(q), na = A.normAr(q);
+    return A.scopeTerms().filter(t => !q.trim() || (nq && A.normEn(t.en).indexOf(nq) >= 0) || (na && A.normAr(t.ar).indexOf(na) >= 0) || (na && A.normAr((t.alt || []).join(' ')).indexOf(na) >= 0));
+  };
+
+  function notice() {
+    const i = A.ttsInfo();
+    if (!i.supported) return '<p class="note">المتصفح اللي فاتح منه الموقع مش بيدعم النطق. جرّب تفتحه من كروم أو سفاري.</p>';
+    if (!i.voices) return '<p class="note">مفيش أصوات نطق ظاهرة على جهازك دلوقتي (ممكن لسه بتتحمل). اضغط «اختبار الصوت» وشوف.</p>';
+    if (!i.ar) return '<p class="note">النطق الإنجليزي متاح. جهازك مفيهوش صوت عربي، فالنطق العربي ممكن مايظهرش.</p>';
+    return '';
+  }
+
+  function voiceBox() {
+    const opts = (lang, cur) => A.voiceList(lang).map(v => '<option value="' + esc(v.name) + '"' + (v.name === cur ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('') || '<option value="">مفيش أصوات متاحة</option>';
+    return '<details class="voices" id="vbox"><summary>اختيار الصوت (لنطق أوضح وأطبع)</summary>' +
+      '<div class="vrow"><label for="vEn">إنجليزي</label><select id="vEn">' + opts('en', A.pickedVoice('en')) + '</select><button type="button" class="btn" id="tEn">جرّب</button></div>' +
+      '<div class="vrow"><label for="vAr">عربي</label><select id="vAr">' + opts('ar', A.pickedVoice('ar')) + '</select><button type="button" class="btn" id="tAr">جرّب</button></div>' +
+      '<p class="tip">الموقع بيختار تلقائيًا أحسن صوت على جهازك. أطبع الأصوات هي اللي في اسمها Natural أو Neural أو Google أو Premium. على ويندوز جرّب فتح الموقع من Edge. على الآيفون نزّل صوت Enhanced من الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات.</p></details>';
+  }
+  function bindVoices() {
+    [['vEn', 'tEn', 'en', 'vEn', 'Accounting and trial balance'], ['vAr', 'tAr', 'ar', 'vAr', 'المحاسبة وميزان المراجعة']].forEach(c => {
+      const sel = root.querySelector('#' + c[0]), btn = root.querySelector('#' + c[1]);
+      if (!sel || !btn) return;
+      sel.addEventListener('change', () => { S.set[c[3]] = sel.value; A.save(); A.speak(c[4], c[2]); });
+      btn.addEventListener('click', () => A.speak(c[4], c[2]));
+    });
+  }
+  A.onVoices = () => {
+    const box = root.querySelector('#vbox'); if (!box) return;
+    const open = box.open; box.outerHTML = voiceBox(); bindVoices();
+    if (open) root.querySelector('#vbox').open = true;
+  };
+
+  function rows() {
+    const ts = filtered();
+    if (!ts.length) return '<li class="empty">مفيش مصطلح بالاسم ده.</li>';
+    return ts.map(t =>
+      '<li class="drow" data-id="' + t.id + '"><details><summary>' + A.pillBox(t.id) +
+      '<span class="en" lang="en" dir="ltr">' + esc(t.en) + '</span>' + A.spk(t.id, 'en', 'نطق ' + t.en + ' بالإنجليزي') +
+      '<span class="ar" lang="ar">' + esc(t.ar) + '</span>' + A.spk(t.id, 'ar', 'نطق ' + t.ar + ' بالعربي') +
+      '</summary><div class="dd"><p class="def">' + esc(t.def) + '</p><p class="ex"><b>مثال:</b> ' + esc(t.ex) + '</p></div></details></li>').join('');
+  }
+
+  function draw() {
+    root.innerHTML = '<div class="mhead"><a class="back" href="#home">← الرئيسية</a><span class="count" id="cnt"></span></div>' +
+      '<section class="card"><label class="sr" for="q">ابحث عن مصطلح</label>' +
+      '<input id="q" type="search" placeholder="ابحث بالعربي أو الإنجليزي" autocomplete="off" value="' + esc(q) + '" />' +
+      A.scopeChips() +
+      '<div class="player"><button class="btn primary" id="pa" type="button"' + (A.ttsOK ? '' : ' disabled') + '>شغّل القائمة كلها</button>' +
+      '<button class="btn" id="tst" type="button">اختبار الصوت</button>' +
+      '<label class="rate">السرعة <select id="rate"><option value="0.6">بطيء جدًا</option><option value="0.8">بطيء</option><option value="1">عادي</option></select></label></div>' + voiceBox() +
+      notice() + '</section><ul class="dict" id="dl"></ul>';
+    A.bindScope(root, () => { stop(); draw(); });
+    const sel = root.querySelector('#rate'); sel.value = String(S.set.speed || 0.8);
+    sel.addEventListener('change', () => { S.set.speed = +sel.value; A.save(); });
+    bindVoices();
+    root.querySelector('#q').addEventListener('input', e => { q = e.target.value; stop(); fill(); });
+    root.querySelector('#pa').addEventListener('click', () => { if (playing) stop(); else playAll(); });
+    root.querySelector('#tst').addEventListener('click', () => { A.speak('Accounting', 'en', 1).then(ok => { if (ok) A.toast('لو سمعت كلمة Accounting يبقى الصوت شغال'); }); });
+    fill();
+  }
+  function fill() {
+    root.querySelector('#dl').innerHTML = rows();
+    root.querySelector('#cnt').textContent = filtered().length + ' مصطلح';
+  }
+  function setBtn() { const b = root.querySelector('#pa'); if (b) b.textContent = playing ? 'إيقاف' : 'شغّل القائمة كلها'; }
+  function stop() { token++; playing = false; A.stopSpeak(); root.querySelectorAll('.drow.now').forEach(r => r.classList.remove('now')); setBtn(); }
+
+  async function playAll() {
+    const my = ++token; playing = true; setBtn();
+    const items = filtered(), rate = S.set.speed || 0.8;
+    for (let k = 0; k < items.length && token === my; k++) {
+      const row = root.querySelector('.drow[data-id="' + items[k].id + '"]');
+      root.querySelectorAll('.drow.now').forEach(r => r.classList.remove('now'));
+      if (row) { row.classList.add('now'); row.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+      const ok = await A.sayTerm(items[k], 'en', rate); if (token !== my) break;
+      if (!ok && k === 0) break;
+      await wait(450); if (token !== my) break;
+      await A.sayTerm(items[k], 'ar', rate); if (token !== my) break;
+      await wait(900);
+    }
+    if (token === my) stop();
+  }
+
+  A.cleanup = () => { token++; A.onVoices = null; };
+  draw();
+});
+})();
+
+</script>
+<script>
+// وضع الفهم: تمارين على طبيعة الحسابات وقيود اليومية والمعادلة المحاسبية
+(function () {
+'use strict';
+const A = window.App, S = A.S, esc = A.esc;
+const DRILLS = [['type', 'نوع الحساب'], ['nature', 'مدين ولا دائن؟'], ['entry', 'قيد اليومية'], ['eq', 'المعادلة المحاسبية']];
+const pick = a => a[A.rnd(a.length)];
+const fmt = n => Number(n).toLocaleString('en-US');
+const toNum = s => { const d = '٠١٢٣٤٥٦٧٨٩'; const x = String(s).replace(/[٠-٩]/g, c => d.indexOf(c)).replace(/[,،\s]/g, ''); return /^-?\d+$/.test(x) ? parseInt(x, 10) : NaN; };
+
+function refTable() {
+  const T = window.TYPES;
+  const rows = Object.keys(T).map(k => '<tr><th scope="row">' + T[k].ar + '</th><td>' + (T[k].nature === 'debit' ? 'مدينة' : 'دائنة') +
+    '</td><td>' + (T[k].nature === 'debit' ? 'مدين' : 'دائن') + '</td><td>' + (T[k].nature === 'debit' ? 'دائن' : 'مدين') + '</td></tr>').join('');
+  return '<details class="ref"><summary>جدول طبيعة الحسابات (للمراجعة)</summary><div class="tscroll"><table><thead><tr><th>الحساب</th><th>طبيعته</th><th>يزيد في</th><th>ينقص في</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="eqn" dir="ltr" lang="en">Assets = Liabilities + Owners&#8217; Equity</p></details>';
+}
+
+A.route('concepts', root => {
+  if (!S.set.drill) S.set.drill = 'type';
+  let score = 0, streak = 0, tot = 0, timer = 0;
+  function onKey(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tg = document.activeElement && document.activeElement.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+    const btns = root.querySelectorAll('button.opt');
+    const k = ({'1': 0, '2': 1, '3': 2, '4': 3, '5': 4})[e.key];
+    if (k != null && btns[k] && !btns[k].disabled) btns[k].click();
+  }
+  document.addEventListener('keydown', onKey);
+  A.cleanup = () => { clearTimeout(timer); document.removeEventListener('keydown', onKey); };
+  const sc = () => '<span class="count">صح ' + score + ' من ' + tot + (streak >= 2 ? ' · سلسلة ' + streak : '') + '</span>';
+  const tabs = () => '<div class="chips" role="group" aria-label="نوع التمرين">' + DRILLS.map(d => '<button type="button" class="chip' + (S.set.drill === d[0] ? ' on' : '') + '" data-d="' + d[0] + '">' + d[1] + '</button>').join('') + '</div>';
+  const frame = body => '<div class="mhead"><a class="back" href="#home">← الرئيسية</a>' + sc() + '</div>' + tabs() + refTable() + body;
+  function mark(ok) { tot++; if (ok) { score++; streak++; A.addXp(5); } else streak = 0; }
+  function bindTabs() { root.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { S.set.drill = b.dataset.d; A.save(); score = streak = tot = 0; go(); })); }
+  function nextBtn(ok) {
+    const nx = root.querySelector('#nx');
+    if (nx) { nx.addEventListener('click', go); nx.focus(); }
+    else timer = setTimeout(go, 1100);
+  }
+
+  function go() {
+    clearTimeout(timer);
+    ({type: dType, nature: dNature, entry: dEntry, eq: dEq})[S.set.drill]();
+  }
+
+  // ---- نوع الحساب ----
+  function dType() {
+    const a = pick(window.ACCOUNTS.filter(x => !x.only)), T = window.TYPES;
+    root.innerHTML = frame('<section class="card ask"><p class="plabel">الحساب ده من أنهي نوع؟</p><p class="pbig"><span lang="en" dir="ltr">' + esc(a.en) + '</span><br><span lang="ar">' + esc(a.ar) + '</span></p>' +
+      '<div class="opts five">' + Object.keys(T).map((k, i) => '<button type="button" class="opt" data-k="' + k + '"><kbd>' + (i + 1) + '</kbd><span class="oa">' + T[k].ar + '</span></button>').join('') + '</div></section><div id="fb"></div>');
+    bindTabs();
+    root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.k === a.type; mark(ok);
+      root.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === a.type) o.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      root.querySelector('.count').textContent = 'صح ' + score + ' من ' + tot + (streak >= 2 ? ' · سلسلة ' + streak : '');
+      root.querySelector('#fb').innerHTML = '<section class="card fb ' + (ok ? 'ok' : 'bad') + '" aria-live="polite"><p class="verdict">' + (ok ? 'صح!' : 'الصح: ' + T[a.type].ar) + '</p><p class="def">' + esc(a.why) + '</p><p class="ex">' + esc(T[a.type].rule) + '</p>' +
+        (ok ? '' : '<div class="row"><button class="btn primary" id="nx" type="button">التالي</button></div>') + '</section>';
+      nextBtn(ok);
+    }));
+  }
+
+  // ---- مدين ولا دائن ----
+  function dNature() {
+    const a = pick(window.ACCOUNTS);
+    root.innerHTML = frame('<section class="card ask"><p class="plabel">طبيعة الحساب ده إيه؟</p><p class="pbig"><span lang="en" dir="ltr">' + esc(a.en) + '</span><br><span lang="ar">' + esc(a.ar) + '</span></p>' +
+      '<div class="opts two"><button type="button" class="opt" data-k="debit"><kbd>1</kbd><span class="oa">مدين</span></button><button type="button" class="opt" data-k="credit"><kbd>2</kbd><span class="oa">دائن</span></button></div></section><div id="fb"></div>');
+    bindTabs();
+    root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.k === a.nature; mark(ok);
+      root.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === a.nature) o.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      root.querySelector('.count').textContent = 'صح ' + score + ' من ' + tot + (streak >= 2 ? ' · سلسلة ' + streak : '');
+      root.querySelector('#fb').innerHTML = '<section class="card fb ' + (ok ? 'ok' : 'bad') + '" aria-live="polite"><p class="verdict">' + (ok ? 'صح!' : 'الصح: ' + (a.nature === 'debit' ? 'مدين' : 'دائن')) + '</p><p class="def">' + esc(a.why) + '</p>' +
+        (ok ? '' : '<div class="row"><button class="btn primary" id="nx" type="button">التالي</button></div>') + '</section>';
+      nextBtn(ok);
+    }));
+  }
+
+  // ---- قيد اليومية ----
+  function dEntry() {
+    const e = pick(window.ENTRIES), pool = window.ENTRY_POOL;
+    const opts = (right, swap) => {
+      const o = [right, swap];
+      A.shuffle(pool).forEach(x => { if (o.length < 4 && o.indexOf(x) < 0) o.push(x); });
+      return A.shuffle(o);
+    };
+    const dr = opts(e.dr, e.cr), cr = opts(e.cr, e.dr);
+    const group = (name, label, list) => '<fieldset class="grp"><legend>' + label + '</legend>' + list.map((x, i) =>
+      '<label class="opt radio"><input type="radio" name="' + name + '" value="' + esc(x) + '"><span class="oa">' + esc(x) + '</span></label>').join('') + '</fieldset>';
+    root.innerHTML = frame('<section class="card ask"><p class="plabel">العملية</p><p class="pdef">' + esc(e.s) + '</p>' +
+      '<form id="ef">' + group('dr', 'من ح/ (المدين)', dr) + group('cr', 'إلى ح/ (الدائن)', cr) +
+      '<div class="row"><button class="btn primary" type="submit" id="chk" disabled>تحقق من القيد</button></div></form></section><div id="fb"></div>');
+    bindTabs();
+    const f = root.querySelector('#ef'), chk = root.querySelector('#chk');
+    f.addEventListener('change', () => { chk.disabled = !(f.elements.dr.value && f.elements.cr.value); });
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const d = f.elements.dr.value, c = f.elements.cr.value, ok = d === e.dr && c === e.cr; mark(ok);
+      f.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+      root.querySelector('.count').textContent = 'صح ' + score + ' من ' + tot + (streak >= 2 ? ' · سلسلة ' + streak : '');
+      root.querySelector('#fb').innerHTML = '<section class="card fb ' + (ok ? 'ok' : 'bad') + '" aria-live="polite"><p class="verdict">' + (ok ? 'قيد صح!' : 'القيد الصح:') + '</p>' +
+        '<p class="entry"><span>من ح/ ' + esc(e.dr) + '</span><span>إلى ح/ ' + esc(e.cr) + '</span></p><p class="def">' + esc(e.why) + '</p>' +
+        '<div class="row"><button class="btn primary" id="nx" type="button">التالي</button></div></section>';
+      nextBtn(ok);
+    });
+  }
+
+  // ---- المعادلة المحاسبية ----
+  function dEq() {
+    const k = () => (A.rnd(14) + 3) * 10000;
+    let text, ans, formula;
+    if (A.rnd(2)) {
+      const L = k(), E = k(), As = L + E, hide = pick(['A', 'L', 'E']);
+      const lines = {A: 'الأصول = ' + fmt(As) + 'ج', L: 'الخصوم = ' + fmt(L) + 'ج', E: 'حقوق الملكية = ' + fmt(E) + 'ج'};
+      const names = {A: 'الأصول', L: 'الخصوم', E: 'حقوق الملكية'};
+      text = ['A', 'L', 'E'].filter(x => x !== hide).map(x => lines[x]).join(' ، ') + '<br>كم تساوي ' + names[hide] + '؟';
+      ans = hide === 'A' ? As : hide === 'L' ? L : E;
+      formula = 'الأصول = الخصوم + حقوق الملكية  ←  ' + fmt(As) + ' = ' + fmt(L) + ' + ' + fmt(E);
+    } else {
+      const C = k() * 2, P = k() / 2, W = k() / 4, E = C + P - W, hide = pick(['E', 'C', 'W']);
+      const lines = {C: 'رأس المال = ' + fmt(C) + 'ج', P: 'الأرباح = ' + fmt(P) + 'ج', W: 'المسحوبات = ' + fmt(W) + 'ج', E: 'حقوق الملكية = ' + fmt(E) + 'ج'};
+      const names = {C: 'رأس المال', W: 'المسحوبات', E: 'حقوق الملكية'};
+      text = ['C', 'P', 'W', 'E'].filter(x => x !== hide).map(x => lines[x]).join(' ، ') + '<br>كم تساوي ' + names[hide] + '؟';
+      ans = hide === 'E' ? E : hide === 'C' ? C : W;
+      formula = 'حقوق الملكية = رأس المال + الأرباح − المسحوبات  ←  ' + fmt(E) + ' = ' + fmt(C) + ' + ' + fmt(P) + ' − ' + fmt(W);
+    }
+    root.innerHTML = frame('<section class="card ask"><p class="plabel">احسب الناقص</p><p class="pdef">' + text + '</p>' +
+      '<form id="nf"><label class="sr" for="num">الإجابة بالأرقام</label><input id="num" type="text" inputmode="numeric" autocomplete="off" dir="ltr" placeholder="اكتب الرقم" />' +
+      '<div class="row"><button class="btn primary" type="submit">تحقق</button></div></form></section><div id="fb"></div>');
+    bindTabs();
+    const f = root.querySelector('#nf'); f.elements.num.focus({preventScroll: true});
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const v = toNum(f.elements.num.value);
+      if (isNaN(v)) { A.toast('اكتب رقم صحيح'); return; }
+      const ok = v === ans; mark(ok);
+      f.querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+      root.querySelector('.count').textContent = 'صح ' + score + ' من ' + tot + (streak >= 2 ? ' · سلسلة ' + streak : '');
+      root.querySelector('#fb').innerHTML = '<section class="card fb ' + (ok ? 'ok' : 'bad') + '" aria-live="polite"><p class="verdict">' + (ok ? 'صح!' : 'الإجابة الصح: ' + fmt(ans) + 'ج') + '</p><p class="def" dir="rtl">' + esc(formula) + '</p>' +
+        '<div class="row"><button class="btn primary" id="nx" type="button">التالي</button></div></section>';
+      nextBtn(ok);
+    });
+  }
+
+  function dType_() {}
+  go();
+});
+})();
+
+</script>
+<script>window.App && window.App.start();</script>
+</body>
+</html>
